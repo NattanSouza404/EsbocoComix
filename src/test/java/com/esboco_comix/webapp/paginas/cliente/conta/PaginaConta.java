@@ -1,7 +1,7 @@
 package com.esboco_comix.webapp.paginas.cliente.conta;
 
 import com.esboco_comix.cliente.dominio.entidades.CartaoCredito;
-import com.esboco_comix.cliente.dominio.entidades.Endereco;
+import com.esboco_comix.cliente.dto.CadastrarEnderecoDTO;
 import com.esboco_comix.webapp.base.AbstractPagina;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -126,27 +126,27 @@ public class PaginaConta extends AbstractPagina {
         removerCartao(ultimoIndex);
     }
 
-    public void preencherModalEndereco(ModaisConta modal, Endereco e) {
-        preencherInputModal(modal, "fraseCurta", e.getFraseCurta());
+    public void preencherModalEndereco(ModaisConta modal, CadastrarEnderecoDTO e) {
+        preencherInputModal(modal, "fraseCurta", e.fraseCurta());
 
         WebElement form = scrollToElement(
                 driver.findElement(By.cssSelector(modal.getSeletorForm()))
         );
 
-        preencherSelectTrueOrFalse(form,"isResidencial", e.getIsResidencial());
-        preencherSelectTrueOrFalse(form,"isEntrega", e.getIsEntrega());
-        preencherSelectTrueOrFalse(form,"isCobranca", e.getIsCobranca());
+        preencherSelectTrueOrFalse(form,"isResidencial", e.isResidencial());
+        preencherSelectTrueOrFalse(form,"isEntrega", e.isEntrega());
+        preencherSelectTrueOrFalse(form,"isCobranca", e.isCobranca());
 
-        preencherInputModal(modal, "bairro", e.getBairro());
-        preencherInputModal(modal, "cidade", e.getCidade());
-        preencherInputModal(modal, "estado", e.getEstado());
-        preencherInputModal(modal, "pais", e.getPais());
-        preencherInputModal(modal, "cep", e.getCep().valor());
-        preencherInputModal(modal, "observacoes", e.getObservacoes());
-        preencherInputModal(modal, "logradouro", e.getLogradouro());
-        preencherInputSelectModal(modal, "tipoLogradouro", e.getTipoLogradouro().name());
-        preencherInputSelectModal(modal, "tipoResidencial", e.getTipoResidencial().name());
-        preencherInputModal(modal, "numero", e.getNumero());
+        preencherInputModal(modal, "bairro", e.bairro());
+        preencherInputModal(modal, "cidade", e.cidade());
+        preencherInputModal(modal, "estado", e.estado());
+        preencherInputModal(modal, "pais", e.pais());
+        preencherInputModal(modal, "cep", e.cep().valor());
+        preencherInputModal(modal, "observacoes", e.observacoes());
+        preencherInputModal(modal, "logradouro", e.logradouro());
+        preencherInputSelectModal(modal, "tipoLogradouro", e.tipoLogradouro().name());
+        preencherInputSelectModal(modal, "tipoResidencial", e.tipoResidencial().name());
+        preencherInputModal(modal, "numero", e.numero());
     }
 
     public void preencherModalCartao(ModaisConta modal, CartaoCredito c) {

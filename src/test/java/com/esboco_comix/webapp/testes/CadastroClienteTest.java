@@ -2,13 +2,13 @@ package com.esboco_comix.webapp.testes;
 
 import com.esboco_comix.cliente.dominio.entidades.CartaoCredito;
 import com.esboco_comix.cliente.dominio.entidades.Cliente;
-import com.esboco_comix.cliente.dominio.entidades.Endereco;
 import com.esboco_comix.cliente.dominio.enuns.BandeiraCartao;
 import com.esboco_comix.cliente.dominio.enuns.Genero;
 import com.esboco_comix.cliente.dominio.value_objects.Cpf;
 import com.esboco_comix.cliente.dominio.value_objects.Email;
 import com.esboco_comix.cliente.dto.AlterarSenhaDTO;
 import com.esboco_comix.cliente.dto.CadastrarClienteDTO;
+import com.esboco_comix.cliente.dto.CadastrarEnderecoDTO;
 import com.esboco_comix.cliente.dto.FiltrarClienteDTO;
 import com.esboco_comix.webapp.base.BaseTest;
 import com.esboco_comix.webapp.base.factories.CadastrarClienteFactory;
@@ -83,12 +83,14 @@ public class CadastroClienteTest extends BaseTest {
         try {
             FluxoCadastroEndereco fluxo = new FluxoCadastroEndereco(driver, wait);
 
-            Endereco e = EnderecoTesteFactory.criar().getFirst();
+            CadastrarEnderecoDTO e = EnderecoTesteFactory.criar().getFirst();
 
             fluxo.adicionarEndereco(e);
 
-            e.setFraseCurta("Casa da mãe");
-            e.setObservacoes("Perto do prédio Q");
+            e = EnderecoTesteFactory.criar(
+                "Casa da Mãe",
+                "Perto do prédio Q"
+            ).getFirst();
 
             fluxo.alterarNovoEndereco(e);
 

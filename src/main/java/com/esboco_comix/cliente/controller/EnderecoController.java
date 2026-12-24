@@ -1,6 +1,8 @@
 package com.esboco_comix.cliente.controller;
 
 import com.esboco_comix.cliente.dominio.entidades.Endereco;
+import com.esboco_comix.cliente.dto.AtualizarEnderecoDTO;
+import com.esboco_comix.cliente.dto.CadastrarEnderecoDTO;
 import com.esboco_comix.cliente.service.EnderecoService;
 import com.esboco_comix.core.controller.AbstractController;
 import com.esboco_comix.core.routing.Router;
@@ -92,13 +94,15 @@ public class EnderecoController extends AbstractController {
     }
 
     private Object adicionar(HttpServletRequest req) throws Exception {
-        Endereco enderecoToAdd = jsonToObject(req, Endereco.class);
-        return enderecoService.inserir(enderecoToAdd);
+        return enderecoService.inserir(
+            jsonToObject(req, CadastrarEnderecoDTO.class)
+        );
     }
 
     private Object atualizar(HttpServletRequest req) throws Exception {
-        Endereco enderecoToUpdate = jsonToObject(req, Endereco.class);
-        return enderecoService.atualizar(enderecoToUpdate);
+        return enderecoService.atualizar(
+            jsonToObject(req, AtualizarEnderecoDTO.class)
+        );
     }
 
     private Object deletar(HttpServletRequest req) throws Exception {

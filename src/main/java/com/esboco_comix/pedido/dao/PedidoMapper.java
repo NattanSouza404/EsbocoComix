@@ -21,13 +21,15 @@ public class PedidoMapper implements ResultSetMapper<Pedido, PedidoDTO> {
         pedido.setStatus(StatusPedido.valueOf(rs.getString("ped_status")));
         pedido.setValorTotal(rs.getDouble("ped_valor_total"));
         
-        Endereco endereco = new Endereco();
-        endereco.setId(rs.getInt("ped_end_id"));
-        endereco.setFraseCurta(rs.getString("end_frase_curta"));
-        endereco.setCidade(rs.getString("end_cidade"));
-        endereco.setEstado(rs.getString("end_estado"));
-        endereco.setPais(rs.getString("end_pais"));
-        endereco.setCep(new Cep(rs.getString("end_cep")));
+        Endereco endereco = Endereco.builder()
+            .id(rs.getInt("ped_end_id"))
+            .fraseCurta(rs.getString("end_frase_curta"))
+            .cidade(rs.getString("end_cidade"))
+            .estado(rs.getString("end_estado"))
+            .pais(rs.getString("end_pais"))
+            .cep(new Cep(rs.getString("end_cep")))
+        .build();
+        
         pedido.setEnderecoEntrega(endereco);
 
         pedido.setValorFrete(rs.getDouble("ped_valor_frete"));

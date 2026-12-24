@@ -16,7 +16,6 @@ import lombok.Getter;
 import lombok.Setter;
 
 @Getter
-@Setter
 public class Cliente {
     private Integer id;
     private String  nome;
@@ -25,14 +24,17 @@ public class Cliente {
     private Cpf cpf;
     
     private Email email;
-
-    private String hashSenha;
-    private String saltSenha;
     
     private Integer ranking = 0;
 
     @JsonProperty("isAtivo")
     private Boolean isAtivo = true;
+
+    @Setter 
+    private String hashSenha;
+    
+    @Setter
+    private String saltSenha;
 
     private Telefone telefone;
     private List<CartaoCredito> cartoesCredito;

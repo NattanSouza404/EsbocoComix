@@ -13,27 +13,29 @@ public class EnderecoMapper implements ResultSetMapper<Endereco, Endereco> {
 
     @Override
     public Endereco mapearEntidade(ResultSet rs) throws SQLException {
-        Endereco e = new Endereco();
-        e.setId(rs.getInt("end_id"));
-        e.setFraseCurta(rs.getString("end_frase_curta"));
-        e.setLogradouro(rs.getString("end_logradouro"));
-        e.setTipoLogradouro(TipoLogradouro.valueOf(rs.getString("end_tipo_logradouro")));
-        e.setTipoResidencial(TipoResidencial.valueOf(rs.getString("end_tipo_residencial")));
-        e.setNumero(rs.getString("end_numero"));
-        e.setBairro(rs.getString("end_bairro"));
-        e.setCep(new Cep(rs.getString("end_cep")));
-        e.setCidade(rs.getString("end_cidade"));
-        e.setEstado(rs.getString("end_estado"));
-        e.setPais(rs.getString("end_pais"));
-        e.setIsResidencial(rs.getBoolean("end_is_residencial"));
-        e.setIsEntrega(rs.getBoolean("end_is_entrega"));
-        e.setIsCobranca(rs.getBoolean("end_is_cobranca"));
-        e.setObservacoes(rs.getString("end_observacoes"));
-        e.setIdCliente(rs.getInt("end_cli_id"));
-
-        e.setIsAtivo(rs.getBoolean("end_is_ativo"));
-
-        return e;
+        return Endereco.builder()
+            .id(rs.getInt("end_id"))
+            .fraseCurta(rs.getString("end_frase_curta"))
+            .logradouro(rs.getString("end_logradouro"))
+            .tipoLogradouro(
+                TipoLogradouro.valueOf(rs.getString("end_tipo_logradouro"))
+            )
+            .tipoResidencial(
+                TipoResidencial.valueOf(rs.getString("end_tipo_residencial"))
+            )
+            .numero(rs.getString("end_numero"))
+            .bairro(rs.getString("end_bairro"))
+            .cep(new Cep(rs.getString("end_cep")))
+            .cidade(rs.getString("end_cidade"))
+            .estado(rs.getString("end_estado"))
+            .pais(rs.getString("end_pais"))
+            .isResidencial(rs.getBoolean("end_is_residencial"))
+            .isEntrega(rs.getBoolean("end_is_entrega"))
+            .isCobranca(rs.getBoolean("end_is_cobranca"))
+            .observacoes(rs.getString("end_observacoes"))
+            .idCliente(rs.getInt("end_cli_id"))
+            .isAtivo(rs.getBoolean("end_is_ativo"))
+        .build();
     }
 
     @Override

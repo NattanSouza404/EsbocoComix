@@ -1,8 +1,8 @@
 package com.esboco_comix.webapp.paginas.cliente.cadastrar;
 
-import com.esboco_comix.cliente.dominio.entidades.Endereco;
 import com.esboco_comix.cliente.dto.CadastrarCartaoCreditoDTO;
 import com.esboco_comix.cliente.dto.CadastrarClienteDTO;
+import com.esboco_comix.cliente.dto.CadastrarEnderecoDTO;
 import com.esboco_comix.webapp.base.AbstractPagina;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -58,31 +58,31 @@ public class PaginaCadastrar extends AbstractPagina {
         sleep();
     }
 
-    public void preencherEnderecos(List<Endereco> enderecos) throws InterruptedException {
+    public void preencherEnderecos(List<CadastrarEnderecoDTO> enderecos) throws InterruptedException {
         List<WebElement> forms = wait.until(
             ExpectedConditions.presenceOfAllElementsLocatedBy(By.className("endereco"))
         );
 
         for (int i = 0; i < enderecos.size(); i++){
-            Endereco e = enderecos.get(i);
+            CadastrarEnderecoDTO e = enderecos.get(i);
             WebElement form = forms.get(i);
 
-            form.findElement(By.name("fraseCurta")).sendKeys(e.getFraseCurta());
+            form.findElement(By.name("fraseCurta")).sendKeys(e.fraseCurta());
 
-            preencherSelectTrueOrFalse(form, "isResidencial", e.getIsResidencial());
-            preencherSelectTrueOrFalse(form, "isEntrega", e.getIsEntrega());
-            preencherSelectTrueOrFalse(form, "isCobranca", e.getIsCobranca());
+            preencherSelectTrueOrFalse(form, "isResidencial", e.isResidencial());
+            preencherSelectTrueOrFalse(form, "isEntrega", e.isEntrega());
+            preencherSelectTrueOrFalse(form, "isCobranca", e.isCobranca());
 
-            form.findElement(By.name("bairro")).sendKeys(e.getBairro());
-            form.findElement(By.name("cidade")).sendKeys(e.getCidade());
-            form.findElement(By.name("estado")).sendKeys(e.getEstado());
-            form.findElement(By.name("pais")).sendKeys(e.getPais());
-            form.findElement(By.name("cep")).sendKeys(e.getCep().valor());
-            form.findElement(By.name("observacoes")).sendKeys(e.getObservacoes());
-            form.findElement(By.name("logradouro")).sendKeys(e.getLogradouro());
-            form.findElement(By.name("tipoLogradouro")).sendKeys(e.getTipoLogradouro().name());
-            form.findElement(By.name("tipoResidencial")).sendKeys(e.getTipoResidencial().name());
-            form.findElement(By.name("numero")).sendKeys(e.getNumero());
+            form.findElement(By.name("bairro")).sendKeys(e.bairro());
+            form.findElement(By.name("cidade")).sendKeys(e.cidade());
+            form.findElement(By.name("estado")).sendKeys(e.estado());
+            form.findElement(By.name("pais")).sendKeys(e.pais());
+            form.findElement(By.name("cep")).sendKeys(e.cep().valor());
+            form.findElement(By.name("observacoes")).sendKeys(e.observacoes());
+            form.findElement(By.name("logradouro")).sendKeys(e.logradouro());
+            form.findElement(By.name("tipoLogradouro")).sendKeys(e.tipoLogradouro().name());
+            form.findElement(By.name("tipoResidencial")).sendKeys(e.tipoResidencial().name());
+            form.findElement(By.name("numero")).sendKeys(e.numero());
 
             sleep();
         }

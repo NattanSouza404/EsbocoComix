@@ -22,7 +22,9 @@ import com.esboco_comix.cliente.dto.AtualizarClienteDTO;
 import com.esboco_comix.cliente.dto.AtualizarStatusCadastroDTO;
 import com.esboco_comix.cliente.dto.CadastrarCartaoCreditoDTO;
 import com.esboco_comix.cliente.dto.CadastrarClienteDTO;
+import com.esboco_comix.cliente.dto.CadastrarEnderecoDTO;
 import com.esboco_comix.cliente.mapper.ClienteDTOMapper;
+import com.esboco_comix.cliente.mapper.EnderecoDTOMapper;
 import com.esboco_comix.core.dao.TransactionExecutor;
 import com.esboco_comix.core.security.CriptografadorSenhaPBKDF2;
 
@@ -34,6 +36,7 @@ public class ClienteService {
     private final TransactionExecutor transactionManager = new TransactionExecutor();
 
     private final ClienteDTOMapper clienteMapper = new ClienteDTOMapper();
+    private final EnderecoDTOMapper enderecoMapper = new EnderecoDTOMapper();
 
     private final CriptografadorSenha criptografador = new CriptografadorSenhaPBKDF2();
 
@@ -56,9 +59,10 @@ public class ClienteService {
         return transactionManager.execute(conn -> {
             Cliente clienteInserido = clienteDAO.inserir(conn, clienteToAdd);
 
-            for (Endereco e : dto.enderecos()) {
-                e.validar();
-                e.setIdCliente(clienteInserido.getId());
+            for (CadastrarEnderecoDTO enderecoDTO : dto.enderecos()) {
+                Endereco e = enderecoMapper.toEntidade(enderecoDTO);
+
+                e.atualizarIdCliente(clienteInserido.getId());
                 
                 enderecoDAO.inserir(conn, e);
             }

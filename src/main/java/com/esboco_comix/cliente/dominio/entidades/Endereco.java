@@ -5,11 +5,10 @@ import com.esboco_comix.cliente.dominio.enuns.TipoResidencial;
 import com.esboco_comix.cliente.dominio.value_objects.Cep;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import lombok.Builder;
 import lombok.Getter;
-import lombok.Setter;
 
 @Getter
-@Setter
 public class Endereco {
     private int id;
     private String fraseCurta;
@@ -39,7 +38,56 @@ public class Endereco {
 
     private int idCliente;
 
-    public void validar(){
+    @Builder
+    public Endereco(
+        int id,
+        String fraseCurta,
+        String logradouro,
+        TipoLogradouro tipoLogradouro,
+        TipoResidencial tipoResidencial,
+        String numero,
+        String bairro,
+        Cep cep,
+        String cidade,
+        String estado,
+        String pais,
+
+        Boolean isResidencial,
+
+        Boolean isEntrega,
+
+        Boolean isCobranca,
+
+        String observacoes,
+
+        Boolean isAtivo,
+
+        int idCliente
+    ){
+        this.id = id;
+        this.fraseCurta = fraseCurta;
+        this.logradouro = logradouro;
+        this.tipoLogradouro = tipoLogradouro;
+        this.tipoResidencial = tipoResidencial;
+        this.numero = numero;
+        this.bairro = bairro;
+        this.cep = cep;
+        this.cidade = cidade;
+        this.estado = estado;
+        this.pais = pais;
+        this.isResidencial = isResidencial;
+        this.isEntrega = isEntrega;
+        this.isCobranca = isCobranca;
+
+        this.observacoes = observacoes;
+        this.isAtivo = isAtivo;
+
+        this.idCliente = idCliente;
+
+        this.validar();
+    }
+
+    private void validar(){
         if (fraseCurta == null || fraseCurta.isBlank()) {
             throw new IllegalArgumentException("Frase curta do endereço não pode ser nula ou vazia!");
         }
@@ -87,5 +135,9 @@ public class Endereco {
         if (isCobranca == null){
             throw new IllegalArgumentException("Obrigatório informar se o endereço é de cobrança ou não!");
         }
+    }
+
+    public void atualizarIdCliente(int idCliente) {
+        this.idCliente = idCliente;
     }
 }
