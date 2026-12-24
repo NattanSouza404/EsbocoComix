@@ -77,8 +77,11 @@ async function pesquisarQuadrinhos(){
         const quadrinhos = await filtrarTodosQuadrinhos(filtro);
 
         if (!Array.isArray(quadrinhos) || quadrinhos.length === 0){
-            el.containerProdutos.innerHTML = /* html */
-                `<h1 class="text-center">Nenhum item encontrado!</h1>`; 
+            el.containerProdutos.innerHTML = /* html */ `
+                <h1 class="d-flex justify-content-center align-items-center w-100 h-100 text-center">
+                    Nenhum item encontrado!
+                </h1>
+            `; 
             
             return;
         }
