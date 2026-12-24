@@ -1,7 +1,7 @@
 package com.esboco_comix.pedido.controller;
 
-import com.esboco_comix.carrinho.dominio.Carrinho;
-import com.esboco_comix.carrinho.sessao.SessaoService;
+import com.esboco_comix.carrinho.dominio.CarrinhoRepository;
+import com.esboco_comix.carrinho.sessao.CarrinhoSessaoRepository;
 import com.esboco_comix.core.controller.AbstractController;
 import com.esboco_comix.core.routing.Router;
 import com.esboco_comix.pedido.dominio.Pedido;
@@ -19,8 +19,6 @@ public class PedidoController extends AbstractController {
 
     private final PedidoService pedidoService = new PedidoService();
     private final FinalizarPedidoService finalizarPedidoService = new FinalizarPedidoService();
-
-    private final SessaoService sessaoService = new SessaoService();
 
     private final Router rotasGet = new Router(
         Map.of(
@@ -88,8 +86,9 @@ public class PedidoController extends AbstractController {
 
     private Object adicionar(HttpServletRequest req) throws Exception {
         Pedido pedido = jsonToObject(req, Pedido.class);
-        Carrinho carrinho = sessaoService.retornarCarrinho(req.getSession());
-        return finalizarPedidoService.executar(pedido, carrinho);
+        CarrinhoRepository carrinhoRepository =
+            new CarrinhoSessaoRepository(req.getSession());
+        return finalizarPedidoService.executar(pedido, carrinhoRepository);
     }
 
     private Object atualizarStatus(HttpServletRequest req) throws Exception {

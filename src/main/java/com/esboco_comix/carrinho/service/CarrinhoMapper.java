@@ -1,7 +1,6 @@
-package com.esboco_comix.carrinho.mapper;
+package com.esboco_comix.carrinho.service;
 
 import com.esboco_comix.carrinho.dominio.ItemCarrinho;
-import com.esboco_comix.carrinho.dto.ItemCarrinhoDTO;
 
 public class CarrinhoMapper {
     public ItemCarrinho toItemCarrinho(ItemCarrinhoDTO dto){

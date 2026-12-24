@@ -1,9 +1,10 @@
 package com.esboco_comix.carrinho.controller;
 
 import com.esboco_comix.carrinho.dominio.Carrinho;
-import com.esboco_comix.carrinho.dto.ItemCarrinhoDTO;
+import com.esboco_comix.carrinho.dominio.CarrinhoRepository;
+import com.esboco_comix.carrinho.service.ItemCarrinhoDTO;
 import com.esboco_comix.carrinho.service.CarrinhoService;
-import com.esboco_comix.carrinho.sessao.SessaoService;
+import com.esboco_comix.carrinho.sessao.CarrinhoSessaoRepository;
 import com.esboco_comix.core.controller.AbstractController;
 import com.esboco_comix.core.routing.Router;
 
@@ -16,7 +17,6 @@ import java.util.Map;
 public class CarrinhoController extends AbstractController {
 
     private final CarrinhoService carrinhoService = new CarrinhoService();
-    private final SessaoService sessaoService = new SessaoService();
 
     private final Router rotasGet = new Router(
         Map.of(
@@ -87,27 +87,28 @@ public class CarrinhoController extends AbstractController {
     }
 
     private Carrinho consultarCarrinho(HttpServletRequest req) throws Exception {
-        return sessaoService.retornarCarrinho(req.getSession());
+        return carrinhoService.consultar(carrinhoRepository(req));
     }
 
     private Carrinho adicionarItemCarrinho(HttpServletRequest req) throws Exception {
-        Carrinho carrinho = sessaoService.retornarCarrinho(req.getSession());
         ItemCarrinhoDTO itemCarrinho = jsonToObject(req, ItemCarrinhoDTO.class); 
         
-        return carrinhoService.adicionar(carrinho, itemCarrinho);
+        return carrinhoService.adicionar(carrinhoRepository(req), itemCarrinho);
     }
 
     private Carrinho atualizarItemCarrinho(HttpServletRequest req) throws Exception {
-        Carrinho carrinho = sessaoService.retornarCarrinho(req.getSession());
         ItemCarrinhoDTO itemCarrinho = jsonToObject(req, ItemCarrinhoDTO.class); 
-        return carrinhoService.atualizarQuantidade(carrinho, itemCarrinho);
+        return carrinhoService.atualizarQuantidade(carrinhoRepository(req), itemCarrinho);
     }
 
     private Object deletarItemCarrinho(HttpServletRequest req) throws Exception {
-        Carrinho carrinho = sessaoService.retornarCarrinho(req.getSession());
         ItemCarrinhoDTO itemCarrinho = jsonToObject(req, ItemCarrinhoDTO.class);
-        carrinhoService.deletar(carrinho, itemCarrinho);
+        carrinhoService.deletar(carrinhoRepository(req), itemCarrinho);
         return null;
+    }
+
+    private CarrinhoRepository carrinhoRepository(HttpServletRequest req) {
+        return new CarrinhoSessaoRepository(req.getSession());
     }
 
 }

@@ -3,6 +3,7 @@ package com.esboco_comix.pedido.service;
 import java.util.List;
 
 import com.esboco_comix.carrinho.dominio.Carrinho;
+import com.esboco_comix.carrinho.dominio.CarrinhoRepository;
 import com.esboco_comix.cliente.dao.CartaoCreditoDAO;
 import com.esboco_comix.cliente.dominio.entidades.CartaoCredito;
 import com.esboco_comix.core.dao.TransactionExecutor;
@@ -37,7 +38,8 @@ public class FinalizarPedidoService {
 
     private final ItemPedidoMapper itemPedidoMapper = new ItemPedidoMapper();
 
-    public Pedido executar(Pedido pedido, Carrinho carrinho) {
+    public Pedido executar(Pedido pedido, CarrinhoRepository carrinhoRepository) {
+        Carrinho carrinho = carrinhoRepository.consultar();
         if (carrinho.isVazio()) {
             throw new IllegalStateException("Nenhum item presente no carrinho!");
         }
