@@ -1,9 +1,8 @@
 package com.esboco_comix.webapp.paginas.cliente.cadastrar;
 
-import com.esboco_comix.cliente.dominio.entidades.CartaoCredito;
-import com.esboco_comix.cliente.dominio.entidades.Cliente;
-import com.esboco_comix.cliente.dominio.entidades.Endereco;
-import com.esboco_comix.cliente.dto.CadastrarClienteDTO;
+import com.esboco_comix.cliente.cartao.service.CadastrarCartaoCreditoDTO;
+import com.esboco_comix.cliente.endereco.service.CadastrarEnderecoDTO;
+import com.esboco_comix.cliente.service.CadastrarClienteDTO;
 import com.esboco_comix.webapp.base.AbstractPagina;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -24,18 +23,17 @@ public class PaginaCadastrar extends AbstractPagina {
             ExpectedConditions.presenceOfElementLocated(By.id("cadastrar-dados-pessoais"))
         );
 
-        Cliente c = pedido.getCliente();
-        form.findElement(By.name("nome")).sendKeys(c.getNome());
-        form.findElement(By.name("cpf")).sendKeys(c.getCpf().valor());
-        form.findElement(By.name("email")).sendKeys(c.getEmail().valor());
-        form.findElement(By.name("tipoTelefone")).sendKeys(c.getTelefone().tipo().name());
-        form.findElement(By.name("ddd")).sendKeys(c.getTelefone().ddd());
-        form.findElement(By.name("numero")).sendKeys(c.getTelefone().numero());
-        form.findElement(By.name("senhaNova")).sendKeys(pedido.getSenhaNova());
-        form.findElement(By.name("senhaConfirmacao")).sendKeys(pedido.getSenhaConfirmacao());
+        form.findElement(By.name("nome")).sendKeys(pedido.nome());
+        form.findElement(By.name("cpf")).sendKeys(pedido.cpf());
+        form.findElement(By.name("email")).sendKeys(pedido.email());
+        form.findElement(By.name("tipoTelefone")).sendKeys(pedido.telefone().tipo().name());
+        form.findElement(By.name("ddd")).sendKeys(pedido.telefone().ddd());
+        form.findElement(By.name("numero")).sendKeys(pedido.telefone().numero());
+        form.findElement(By.name("senhaNova")).sendKeys(pedido.senhaNova());
+        form.findElement(By.name("senhaConfirmacao")).sendKeys(pedido.senhaConfirmacao());
 
-        preencherInputSelect(form, "tipoTelefone", c.getTelefone().tipo().name());
-        preencherInput(form, "dataNascimento", c.getDataNascimento());
+        preencherInputSelect(form, "tipoTelefone", pedido.telefone().tipo().name());
+        preencherInput(form, "dataNascimento", pedido.dataNascimento());
 
         sleep();
     }
@@ -60,49 +58,51 @@ public class PaginaCadastrar extends AbstractPagina {
         sleep();
     }
 
-    public void preencherEnderecos(List<Endereco> enderecos) throws InterruptedException {
+    public void preencherEnderecos(List<CadastrarEnderecoDTO> enderecos) throws InterruptedException {
         List<WebElement> forms = wait.until(
             ExpectedConditions.presenceOfAllElementsLocatedBy(By.className("endereco"))
         );
 
         for (int i = 0; i < enderecos.size(); i++){
-            Endereco e = enderecos.get(i);
+            CadastrarEnderecoDTO e = enderecos.get(i);
             WebElement form = forms.get(i);
 
-            form.findElement(By.name("fraseCurta")).sendKeys(e.getFraseCurta());
+            form.findElement(By.name("fraseCurta")).sendKeys(e.fraseCurta());
 
-            preencherSelectTrueOrFalse(form, "isResidencial", e.getIsResidencial());
-            preencherSelectTrueOrFalse(form, "isEntrega", e.getIsEntrega());
-            preencherSelectTrueOrFalse(form, "isCobranca", e.getIsCobranca());
+            preencherSelectTrueOrFalse(form, "isResidencial", e.isResidencial());
+            preencherSelectTrueOrFalse(form, "isEntrega", e.isEntrega());
+            preencherSelectTrueOrFalse(form, "isCobranca", e.isCobranca());
 
-            form.findElement(By.name("bairro")).sendKeys(e.getBairro());
-            form.findElement(By.name("cidade")).sendKeys(e.getCidade());
-            form.findElement(By.name("estado")).sendKeys(e.getEstado());
-            form.findElement(By.name("pais")).sendKeys(e.getPais());
-            form.findElement(By.name("cep")).sendKeys(e.getCep().valor());
-            form.findElement(By.name("observacoes")).sendKeys(e.getObservacoes());
-            form.findElement(By.name("logradouro")).sendKeys(e.getLogradouro());
-            form.findElement(By.name("tipoLogradouro")).sendKeys(e.getTipoLogradouro().name());
-            form.findElement(By.name("tipoResidencial")).sendKeys(e.getTipoResidencial().name());
-            form.findElement(By.name("numero")).sendKeys(e.getNumero());
+            form.findElement(By.name("bairro")).sendKeys(e.bairro());
+            form.findElement(By.name("cidade")).sendKeys(e.cidade());
+            form.findElement(By.name("estado")).sendKeys(e.estado());
+            form.findElement(By.name("pais")).sendKeys(e.pais());
+            form.findElement(By.name("cep")).sendKeys(e.cep().valor());
+            form.findElement(By.name("observacoes")).sendKeys(e.observacoes());
+            form.findElement(By.name("logradouro")).sendKeys(e.logradouro());
+            form.findElement(By.name("tipoLogradouro")).sendKeys(e.tipoLogradouro().name());
+            form.findElement(By.name("tipoResidencial")).sendKeys(e.tipoResidencial().name());
+            form.findElement(By.name("numero")).sendKeys(e.numero());
 
             sleep();
         }
     }
 
-    public void preencherCartoesCreditos(List<CartaoCredito> cartoes) throws InterruptedException {
+    public void preencherCartoesCreditos(
+        List<CadastrarCartaoCreditoDTO> cartoes
+    ) throws InterruptedException {
         List<WebElement> forms = wait.until(
                 ExpectedConditions.presenceOfAllElementsLocatedBy(By.className("cartao-credito"))
         );
 
         for (int i = 0; i < cartoes.size(); i++){
-            CartaoCredito c = cartoes.get(i);
+            var c = cartoes.get(i);
             WebElement form = forms.get(i);
 
-            form.findElement(By.name("numero")).sendKeys(c.getNumero());
-            form.findElement(By.name("nomeImpresso")).sendKeys(c.getNomeImpresso());
-            form.findElement(By.name("codigoSeguranca")).sendKeys(c.getCodigoSeguranca());
-            preencherInputSelect(form, "bandeiraCartao", c.getBandeiraCartao().name());
+            form.findElement(By.name("numero")).sendKeys(c.numero());
+            form.findElement(By.name("nomeImpresso")).sendKeys(c.nomeImpresso());
+            form.findElement(By.name("codigoSeguranca")).sendKeys(c.codigoSeguranca());
+            preencherInputSelect(form, "bandeiraCartao", c.bandeiraCartao().name());
             preencherSelectTrueOrFalse(form, "isPreferencial", c.isPreferencial());
 
             sleep();

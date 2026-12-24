@@ -1,50 +1,39 @@
 package com.esboco_comix.estoque.service;
 
-import java.util.ArrayList;
 import java.util.List;
 
+import com.esboco_comix.core.dao.TransactionExecutor;
 import com.esboco_comix.estoque.dao.EstoqueDAO;
 import com.esboco_comix.estoque.dominio.EntradaEstoque;
 import com.esboco_comix.estoque.dominio.Estoque;
-import com.esboco_comix.estoque.dto.EntradaEstoqueDTO;
-import com.esboco_comix.pedido.dominio.ItemPedido;
-import com.esboco_comix.pedido.dto.ItemPedidoDTO;
-import com.esboco_comix.pedido.dto.PedidoDTO;
 
 public class EstoqueService {
 
     private final EstoqueDAO estoqueDAO = new EstoqueDAO();
+    private final TransactionExecutor transactionExecutor = new TransactionExecutor();
 
-    public EntradaEstoque inserir(EntradaEstoque entradaEstoque) {
-        entradaEstoque.validar();
+    public EntradaEstoque inserir(CriarEntradaEstoqueDTO dto) {
+        EntradaEstoque entrada = EntradaEstoque.builder()
+            .idQuadrinho(dto.idQuadrinho())
+            .dataEntrada(dto.dataEntrada())
+            .quantidade(dto.quantidade())
+            .valorCusto(dto.valorCusto())
+            .fornecedor(dto.fornecedor())
+        .build();
 
-        return estoqueDAO.inserir(entradaEstoque);
-    }
+        return transactionExecutor.execute(conn -> {
+            estoqueDAO.criarSeNaoExistir(conn, entrada.getIdQuadrinho());
 
-    public Estoque retornarAoEstoque(ItemPedidoDTO itemPedido) {
-        return estoqueDAO.retornarAoEstoque(itemPedido.getItemPedido());
-    }
+            Estoque estoque = estoqueDAO.consultarParaAtualizacao(
+                conn, entrada.getIdQuadrinho()
+            );
 
-    public List<ItemPedidoDTO> retornarAoEstoque(PedidoDTO pedido) {
-        List<ItemPedidoDTO> lista = new ArrayList<>();
+            estoque.registrarEntrada(entrada);
 
-        for (ItemPedido item : pedido.getPedido().getItensPedido()) {
-            ItemPedidoDTO dto = new ItemPedidoDTO();
-            dto.setItemPedido(item);
-            
-            retornarAoEstoque(dto);
-            lista.add(dto);
-        }
+            estoqueDAO.atualizar(conn, estoque);
 
-        return lista;
-    }
-
-    public Estoque retirarDoEstoque(ItemPedido item) {
-        return estoqueDAO.retirarDoEstoque(item);
-    }
-
-    public Estoque consultarEstoqueByIDQuadrinho(int idQuadrinho) {
-        return estoqueDAO.consultarEstoqueByIDQuadrinho(idQuadrinho);
+            return estoqueDAO.inserir(conn, entrada);
+        });
     }
 
     public List<EntradaEstoqueDTO> consultarEntradasEstoque() {

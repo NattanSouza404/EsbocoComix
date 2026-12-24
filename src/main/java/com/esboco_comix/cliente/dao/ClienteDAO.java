@@ -8,8 +8,8 @@ import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.esboco_comix.cliente.dominio.entidades.Cliente;
-import com.esboco_comix.cliente.dto.FiltrarClienteDTO;
+import com.esboco_comix.cliente.dominio.Cliente;
+import com.esboco_comix.cliente.service.FiltrarClienteDTO;
 import com.esboco_comix.core.dao.ConexaoFactory;
 
 public class ClienteDAO {
@@ -19,12 +19,24 @@ public class ClienteDAO {
     public Cliente inserir(Connection conn, Cliente c) {
         try (
             PreparedStatement pst = conn.prepareStatement(
-                "INSERT INTO clientes("+
-                    "cli_nome, cli_genero, cli_dt_nascimento, cli_cpf, cli_email, "+
-                    "cli_hash_senha, cli_salt_senha, cli_ranking, "+
-                    "cli_tel_tipo, cli_tel_ddd, cli_tel_numero, cli_is_ativo) "+
-                    "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);",
-                    Statement.RETURN_GENERATED_KEYS
+                """
+                INSERT INTO clientes(
+                    cli_nome,
+                    cli_genero,
+                    cli_dt_nascimento,
+                    cli_cpf,
+                    cli_email, 
+                    cli_hash_senha,
+                    cli_salt_senha,
+                    cli_ranking, 
+                    cli_tel_tipo,
+                    cli_tel_ddd,
+                    cli_tel_numero,
+                    cli_is_ativo
+                ) 
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+                """,
+                Statement.RETURN_GENERATED_KEYS
             )
         ){
             pst.setString(1, c.getNome());
@@ -61,7 +73,21 @@ public class ClienteDAO {
             Connection conn = ConexaoFactory.getConexao();
 
             PreparedStatement pst = conn.prepareStatement(
-                "SELECT * FROM clientes ORDER BY cli_id;",
+                """
+                SELECT
+                    cli_id,
+                    cli_nome,
+                    cli_genero,
+                    cli_dt_nascimento,
+                    cli_cpf,
+                    cli_email, 
+                    cli_ranking, 
+                    cli_tel_tipo,
+                    cli_tel_ddd,
+                    cli_tel_numero,
+                    cli_is_ativo
+                FROM clientes ORDER BY cli_id;
+                """,
                 ResultSet.TYPE_SCROLL_INSENSITIVE,
                 ResultSet.CONCUR_READ_ONLY
             )
@@ -98,7 +124,22 @@ public class ClienteDAO {
     public Cliente consultarByID(Connection conn, int id) {
         try (
             PreparedStatement pst = conn.prepareStatement(
-                "SELECT * FROM clientes WHERE cli_id = ?;"
+                """
+                SELECT
+                    cli_id,
+                    cli_nome,
+                    cli_genero,
+                    cli_dt_nascimento,
+                    cli_cpf,
+                    cli_email, 
+                    cli_ranking, 
+                    cli_tel_tipo,
+                    cli_tel_ddd,
+                    cli_tel_numero,
+                    cli_is_ativo
+                FROM
+                clientes WHERE cli_id = ?;
+                """
             )
         ) {
             pst.setInt(1, id);
@@ -120,10 +161,18 @@ public class ClienteDAO {
             Connection conn = ConexaoFactory.getConexao(); 
     
             PreparedStatement pst = conn.prepareStatement(
-                "UPDATE clientes set "+
-                    "cli_nome = ?, cli_genero = ?, cli_dt_nascimento = ?, cli_cpf = ?, cli_email = ?,"+
-                    "cli_tel_tipo = ?, cli_tel_ddd = ?, cli_tel_numero = ? "+
-                    "WHERE cli_id = ?"
+                """
+                UPDATE clientes set
+                    cli_nome = ?,
+                    cli_genero = ?,
+                    cli_dt_nascimento = ?,
+                    cli_cpf = ?,
+                    cli_email = ?,
+                    cli_tel_tipo = ?,
+                    cli_tel_ddd = ?,
+                    cli_tel_numero = ?
+                WHERE cli_id = ?
+                """
             )
         ) {
             pst.setString(1, c.getNome());
@@ -281,7 +330,7 @@ public class ClienteDAO {
         }
     }
 
-    public Cliente atualizarStatusCadastro(Cliente c) {
+    public Cliente atualizarStatusCadastro(int idCliente, boolean isAtivo) {
         try (
             Connection conn = ConexaoFactory.getConexao(); 
     
@@ -290,30 +339,32 @@ public class ClienteDAO {
                     "cli_is_ativo = ? WHERE cli_id = ?"
             )
         ) {
-            pst.setBoolean(1, !c.getIsAtivo());
-            
-            pst.setInt(2, c.getId());
-        
+            pst.setBoolean(1, isAtivo);
+            pst.setInt(2, idCliente);
+
             if (pst.executeUpdate() == 0) {
                 throw new IllegalStateException("Atualização não foi sucedida!");
             }
     
-            return consultarByID(c.getId());
+            return consultarByID(idCliente);
 
         } catch (Exception e){
             throw new IllegalStateException(e);
         }
     }
 
-    /***
-     * Apenas esse método retorna o hash e o salt da senha do ClienteDAO.
+    /**
+     * Consulta um Cliente incluindo hash e salt da senha.
+     * Este é o único método do DAO que retorna essas informações.
      */
-    public Cliente consultarHashSaltPorID(int id) {
+    public Cliente consultarByIdComHashSalt(int id) {
         try (
             Connection connection = ConexaoFactory.getConexao();
 
             PreparedStatement pst = connection.prepareStatement(
-                "SELECT cli_id, cli_hash_senha, cli_salt_senha FROM clientes WHERE cli_id = ?;"
+                """
+                SELECT * FROM clientes WHERE cli_id = ?;
+                """
             );
         ) {
             pst.setInt(1, id);
@@ -323,12 +374,12 @@ public class ClienteDAO {
             if (!rs.next()){
                 throw new IllegalStateException("Cliente não encontrado!");
             }
-    
-            Cliente c = new Cliente();
-            c.setId(rs.getInt("cli_id"));
-            c.setHashSenha(rs.getString("cli_hash_senha"));
-            c.setSaltSenha(rs.getString("cli_salt_senha"));
-            return c;
+
+            Cliente cliente = clienteMapper.mapearEntidade(rs);
+            cliente.setHashSenha(rs.getString("cli_hash_senha"));
+            cliente.setSaltSenha(rs.getString("cli_salt_senha"));
+            
+            return cliente;
         } catch (Exception e){
             throw new IllegalStateException(e);
         }

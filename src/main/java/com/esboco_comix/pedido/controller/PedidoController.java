@@ -1,11 +1,12 @@
 package com.esboco_comix.pedido.controller;
 
-import com.esboco_comix.carrinho.dominio.Carrinho;
-import com.esboco_comix.carrinho.sessao.SessaoService;
+import com.esboco_comix.carrinho.dominio.CarrinhoRepository;
+import com.esboco_comix.carrinho.sessao.CarrinhoSessaoRepository;
 import com.esboco_comix.core.controller.AbstractController;
 import com.esboco_comix.core.routing.Router;
 import com.esboco_comix.pedido.dominio.Pedido;
 import com.esboco_comix.pedido.dto.AtualizarPedidoDTO;
+import com.esboco_comix.pedido.service.FinalizarPedidoService;
 import com.esboco_comix.pedido.service.PedidoService;
 
 import jakarta.servlet.http.HttpServletRequest;
@@ -17,7 +18,7 @@ import java.util.Map;
 public class PedidoController extends AbstractController {
 
     private final PedidoService pedidoService = new PedidoService();
-    private final SessaoService sessaoService = new SessaoService();
+    private final FinalizarPedidoService finalizarPedidoService = new FinalizarPedidoService();
 
     private final Router rotasGet = new Router(
         Map.of(
@@ -84,9 +85,10 @@ public class PedidoController extends AbstractController {
     }
 
     private Object adicionar(HttpServletRequest req) throws Exception {
-        Pedido pedido = jsonToObject(req, Pedido.class);   
-        Carrinho carrinho = sessaoService.retornarCarrinho(req.getSession());
-        return pedidoService.inserir(pedido, carrinho);
+        Pedido pedido = jsonToObject(req, Pedido.class);
+        CarrinhoRepository carrinhoRepository =
+            new CarrinhoSessaoRepository(req.getSession());
+        return finalizarPedidoService.executar(pedido, carrinhoRepository);
     }
 
     private Object atualizarStatus(HttpServletRequest req) throws Exception {

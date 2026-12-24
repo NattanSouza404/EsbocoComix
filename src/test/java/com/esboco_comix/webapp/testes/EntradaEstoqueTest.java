@@ -17,13 +17,12 @@ public class EntradaEstoqueTest extends BaseTest {
 
             fluxo.abrirPaginaEstoque();
 
-            EntradaEstoque entradaEstoque = new EntradaEstoque();
-            entradaEstoque.setQuantidade(10);
-            entradaEstoque.setFornecedor("Grande Loja do Norte");
-            entradaEstoque.setValorCusto(30.0);
-            entradaEstoque.setDataEntrada(
-                    LocalDateTime.of(2025, 1, 30, 12, 30, 0)
-            );
+            EntradaEstoque entradaEstoque = EntradaEstoque.builder()
+                .quantidade(10)
+                .fornecedor("Grande Loja do Norte")
+                .valorCusto(30.0)
+                .dataEntrada(LocalDateTime.of(2025, 1, 30, 12, 30, 0))
+            .build();
 
             fluxo.realizarEntradaEstoque(0, entradaEstoque);
         } catch (InterruptedException e){

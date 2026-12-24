@@ -6,12 +6,13 @@ export default class TabelaClientes extends HTMLTableElement {
     constructor(
         modalTransacoes,
         modalCupomPromocional,
-        confirmarInativarCliente
+        atualizarStatusCadastro
     ) {
         super();
 
-        this.confirmarInativarCliente = confirmarInativarCliente;
+        this.atualizarStatusCadastro = atualizarStatusCadastro;
         this.id = 'tabela-clientes';
+        this.className = 'table table-hover';
 
         this.innerHTML = /* html */ ` 
             <thead>
@@ -43,7 +44,7 @@ export default class TabelaClientes extends HTMLTableElement {
                     clientes[i],
                     this.modalTransacoes,
                     this.modalCupomPromocional,
-                    this.confirmarInativarCliente
+                    this.atualizarStatusCadastro
                 )
             ); 
         }        
@@ -56,7 +57,7 @@ function LinhaTabelaCliente(
     cliente,
     modalTransacoes,
     modalCupomPromocional,
-    confirmarInativarCliente
+    atualizarStatusCadastro
 ){
     const tr = document.createElement('tr');
 
@@ -70,7 +71,7 @@ function LinhaTabelaCliente(
         <td>${cliente.ranking}</td>
         <td>${(cliente.isAtivo === true) ? 'Ativo' : "Inativo"}</td>
 
-        <td>
+        <td id="tabela-clientes-acoes" class="d-flex gap-2 flex-column">
             <button type="button" class="btn-transacoes">
                 Consultar Transações
             </button>
@@ -85,7 +86,10 @@ function LinhaTabelaCliente(
                 Adicionar Cupom
             </button>
 
-            <button type="button" class="btn-inativar">
+            <button
+                type="button"
+                class="btn-inativar ${cliente.isAtivo === true ? 'btn-danger' : 'btn-success'}"
+            >
                 ${cliente.isAtivo === true ? 'Inativar' : 'Ativar'}
             </button>
         </td>
@@ -103,7 +107,7 @@ function LinhaTabelaCliente(
 
     /** @type {HTMLButtonElement} */
     (tr.querySelector('.btn-inativar')).onclick = async () => {
-        confirmarInativarCliente(cliente);
+        atualizarStatusCadastro(cliente);
     };
 
     return tr;

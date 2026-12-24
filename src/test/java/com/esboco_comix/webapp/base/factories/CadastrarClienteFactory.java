@@ -1,12 +1,19 @@
 package com.esboco_comix.webapp.base.factories;
 
-import com.esboco_comix.cliente.dto.CadastrarClienteDTO;
+import com.esboco_comix.cliente.dominio.Cliente;
+import com.esboco_comix.cliente.service.CadastrarClienteDTO;
 
 public class CadastrarClienteFactory {
 
     public static CadastrarClienteDTO criar(){
+        Cliente cliente = ClienteTesteFactory.criar();
+
         return CadastrarClienteDTO.builder()
-            .cliente(ClienteTesteFactory.criar())
+            .nome(cliente.getNome())
+            .genero(cliente.getGenero())
+            .dataNascimento(cliente.getDataNascimento())
+            .cpf(cliente.getCpf().valor())
+            .email(cliente.getEmail().valor())
             .enderecos(EnderecoTesteFactory.criar())
             .cartoesCredito(CartaoCreditoTesteFactory.criarListaCartoes())
             .senhaNova("1234abC!")

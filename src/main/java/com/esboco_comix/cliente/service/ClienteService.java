@@ -1,23 +1,27 @@
 package com.esboco_comix.cliente.service;
 
-import java.util.ArrayList;
+import java.time.LocalDate;
 import java.util.List;
 
 import jakarta.servlet.http.HttpServletRequest;
 
-import com.esboco_comix.cliente.dao.CartaoCreditoDAO;
+import com.esboco_comix.cliente.cartao.dao.CartaoCreditoDAO;
+import com.esboco_comix.cliente.cartao.service.CadastrarCartaoCreditoDTO;
+import com.esboco_comix.cliente.cartao.service.CartaoCreditoDTOMapper;
 import com.esboco_comix.cliente.dao.ClienteDAO;
-import com.esboco_comix.cliente.dao.EnderecoDAO;
-import com.esboco_comix.cliente.dominio.entidades.CartaoCredito;
-import com.esboco_comix.cliente.dominio.entidades.Cliente;
-import com.esboco_comix.cliente.dominio.entidades.Endereco;
-import com.esboco_comix.cliente.dominio.value_objects.Senha;
-import com.esboco_comix.cliente.dto.AlterarSenhaDTO;
-import com.esboco_comix.cliente.dto.AtualizarClienteDTO;
-import com.esboco_comix.cliente.dto.CadastrarClienteDTO;
-import com.esboco_comix.cliente.mapper.ClienteDTOMapper;
+import com.esboco_comix.cliente.dominio.Cliente;
+import com.esboco_comix.cliente.dominio.Cpf;
+import com.esboco_comix.cliente.dominio.CriptografadorSenha;
+import com.esboco_comix.cliente.dominio.Email;
+import com.esboco_comix.cliente.dominio.Genero;
+import com.esboco_comix.cliente.dominio.Senha;
+import com.esboco_comix.cliente.dominio.Telefone;
+import com.esboco_comix.cliente.endereco.dao.EnderecoDAO;
+import com.esboco_comix.cliente.endereco.dominio.Endereco;
+import com.esboco_comix.cliente.endereco.service.CadastrarEnderecoDTO;
+import com.esboco_comix.cliente.endereco.service.EnderecoDTOMapper;
 import com.esboco_comix.core.dao.TransactionExecutor;
-import com.esboco_comix.core.security.CriptografadorSenha;
+import com.esboco_comix.core.security.CriptografadorSenhaPBKDF2;
 
 public class ClienteService {
     private final ClienteDAO clienteDAO = new ClienteDAO();
@@ -27,47 +31,39 @@ public class ClienteService {
     private final TransactionExecutor transactionManager = new TransactionExecutor();
 
     private final ClienteDTOMapper clienteMapper = new ClienteDTOMapper();
+    private final EnderecoDTOMapper enderecoMapper = new EnderecoDTOMapper();
+    private final CartaoCreditoDTOMapper cartaoMapper = new CartaoCreditoDTOMapper();
 
-    public CadastrarClienteDTO inserir(CadastrarClienteDTO pedido) {
-        Senha senhaNova = new Senha(pedido.getSenhaNova());
-        Senha senhaConfirmacao = new Senha(pedido.getSenhaConfirmacao());
+    private final CriptografadorSenha criptografador = new CriptografadorSenhaPBKDF2();
 
-        if (!(senhaNova.equals(senhaConfirmacao))){
-            throw new IllegalArgumentException("Senha e senha de confirmação devem ser iguais!");
-        }
+    public Cliente inserir(CadastrarClienteDTO dto) {
+        Cliente clienteToAdd = clienteMapper.mapearToCliente(dto);
 
-        String saltSenha = CriptografadorSenha.generateSalt();
-
-        Cliente clienteToAdd = pedido.getCliente();
-        clienteToAdd.setHashSenha(
-            CriptografadorSenha.hashSenha(new Senha(pedido.getSenhaNova()), saltSenha)
+        clienteToAdd.definirSenha(
+            new Senha(dto.senhaNova()),
+            new Senha(dto.senhaConfirmacao()),
+            criptografador
         );
-        clienteToAdd.setSaltSenha(saltSenha);
-        clienteToAdd.setRanking(0);
-        clienteToAdd.validar();
 
         return transactionManager.execute(conn -> {
             Cliente clienteInserido = clienteDAO.inserir(conn, clienteToAdd);
 
-            List<Endereco> enderecosInseridos = new ArrayList<>();
-            for (Endereco e : pedido.getEnderecos()) {
-                e.validar();
-                e.setIdCliente(clienteInserido.getId());
-                enderecosInseridos.add(enderecoDAO.inserir(conn, e));
+            for (CadastrarEnderecoDTO enderecoDTO : dto.enderecos()) {
+                Endereco e = enderecoMapper.toEntidade(enderecoDTO);
+
+                e.atualizarIdCliente(clienteInserido.getId());
+                
+                enderecoDAO.inserir(conn, e);
             }
 
-            List<CartaoCredito> cartoesCredito = new ArrayList<>();
-            for (CartaoCredito c: pedido.getCartoesCredito()){
-                c.validar();
-                c.setIdCliente(clienteInserido.getId());
-                cartoesCredito.add(cartaoCreditoDAO.inserir(conn, c));
+            for (CadastrarCartaoCreditoDTO c: dto.cartoesCredito()){
+                cartaoCreditoDAO.inserir(
+                    conn,
+                    cartaoMapper.toEntidade(c)
+                );
             }
 
-            return CadastrarClienteDTO.builder()
-                .cliente(clienteInserido)
-                .enderecos(enderecosInseridos)
-                .cartoesCredito(cartoesCredito)
-            .build();
+            return clienteInserido;
         });
     }
 
@@ -83,43 +79,51 @@ public class ClienteService {
         return clienteDAO.consultarByID(id);
     }
 
-    public Cliente atualizar(AtualizarClienteDTO c) {
-        Cliente clienteToUpdate = clienteMapper.mapearToCliente(c);
-        clienteToUpdate.validar();
-        return clienteDAO.atualizar(clienteToUpdate);
+    public Cliente atualizar(AtualizarClienteDTO dto) {
+        Cliente cliente = clienteDAO.consultarByID(dto.id());
+
+        cliente.atualizar(
+            dto.nome(),
+            Genero.valueOf(dto.genero()),
+            LocalDate.parse(dto.dataNascimento()),
+            new Cpf(dto.cpf()),
+            new Email(dto.email()),
+            new Telefone(
+                dto.telefone().ddd(),
+                dto.telefone().numero(),
+                dto.telefone().tipo()
+            )
+        );
+        
+        return clienteDAO.atualizar(cliente);
     }
 
     public Cliente atualizarSenha(AlterarSenhaDTO dto) {
-        Cliente cliente = clienteDAO.consultarHashSaltPorID(dto.getIdCliente());
+        Cliente cliente = clienteDAO.consultarByIdComHashSalt(dto.getIdCliente());
 
-        Senha senhaNova = new Senha(dto.getSenhaNova());
-        Senha senhaConfirmacao = new Senha(dto.getSenhaConfirmacao());
-
-        if (!(senhaNova.equals(senhaConfirmacao))){
-            throw new IllegalArgumentException(
-                "Senha e senha de confirmação devem ser iguais!"
-            );
-        }
-
-        String hashGuardado = cliente.getHashSenha();
-        String saltGuardado = cliente.getSaltSenha();
-        String hashNovo = CriptografadorSenha.hashSenha(senhaNova, saltGuardado);
-
-        if (!hashNovo.equals(hashGuardado)){
-            throw new IllegalArgumentException(
-                "Senha antiga não consta com senha inserida pelo usuário!"
-            );
-        }
-
-        String saltSenha = CriptografadorSenha.generateSalt();
-        cliente.setHashSenha(CriptografadorSenha.hashSenha(senhaNova, saltSenha));
-        cliente.setSaltSenha(saltSenha);
+        cliente.alterarSenha(
+            new Senha(dto.getSenhaAntiga()),
+            new Senha(dto.getSenhaNova()),
+            new Senha(dto.getSenhaConfirmacao()),
+            criptografador
+        );
 
         return clienteDAO.atualizarSenha(cliente);
     }
 
-    public Cliente atualizarStatusCadastro(Cliente c) {
-        return clienteDAO.atualizarStatusCadastro(c);
+    public Cliente atualizarStatusCadastro(int id, boolean isAtivo) {
+        Cliente cliente = clienteDAO.consultarByID(id);
+
+        if (isAtivo){
+            cliente.ativar();
+        } else {
+            cliente.inativar();
+        }
+
+        return clienteDAO.atualizarStatusCadastro(
+            cliente.getId(),
+            cliente.getIsAtivo()
+        );
     }
 
     public Cliente consultarByIDPedido(int idPedido) {

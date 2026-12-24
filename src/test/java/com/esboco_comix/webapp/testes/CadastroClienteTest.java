@@ -1,12 +1,15 @@
 package com.esboco_comix.webapp.testes;
 
-import com.esboco_comix.cliente.dominio.entidades.CartaoCredito;
-import com.esboco_comix.cliente.dominio.entidades.Cliente;
-import com.esboco_comix.cliente.dominio.entidades.Endereco;
-import com.esboco_comix.cliente.dominio.enuns.BandeiraCartao;
-import com.esboco_comix.cliente.dominio.enuns.Genero;
-import com.esboco_comix.cliente.dto.AlterarSenhaDTO;
-import com.esboco_comix.cliente.dto.FiltrarClienteDTO;
+import com.esboco_comix.cliente.dominio.Cliente;
+import com.esboco_comix.cliente.dominio.Cpf;
+import com.esboco_comix.cliente.dominio.Email;
+import com.esboco_comix.cliente.dominio.Genero;
+import com.esboco_comix.cliente.cartao.dominio.CartaoCredito;
+import com.esboco_comix.cliente.cartao.dominio.BandeiraCartao;
+import com.esboco_comix.cliente.endereco.service.CadastrarEnderecoDTO;
+import com.esboco_comix.cliente.service.AlterarSenhaDTO;
+import com.esboco_comix.cliente.service.CadastrarClienteDTO;
+import com.esboco_comix.cliente.service.FiltrarClienteDTO;
 import com.esboco_comix.webapp.base.BaseTest;
 import com.esboco_comix.webapp.base.factories.CadastrarClienteFactory;
 import com.esboco_comix.webapp.base.factories.EnderecoTesteFactory;
@@ -26,12 +29,18 @@ public class CadastroClienteTest extends BaseTest {
         try {
             CadastrarCliente fluxo = new CadastrarCliente(driver, wait);
 
-            fluxo.cadastrarCliente(CadastrarClienteFactory.criar());
+            CadastrarClienteDTO cadastro = CadastrarClienteFactory.criar();
+
+            fluxo.cadastrarCliente(cadastro);
             fluxo.mostrarPaginaConta();
 
-            Cliente c = new Cliente();
-            c.setNome("Humberto Neves Pereira");
-            c.setDataNascimento(LocalDate.of(1998, 12, 20));
+            Cliente c = Cliente.builder()
+                .nome("Humberto Neves Alterado")
+                .cpf(new Cpf(cadastro.cpf()))
+                .dataNascimento(LocalDate.of(1998, 12, 20))
+                .genero(cadastro.genero())
+                .email(new Email(cadastro.email()))
+            .build();
 
             fluxo.editarNovoCliente(c);
 
@@ -74,12 +83,14 @@ public class CadastroClienteTest extends BaseTest {
         try {
             FluxoCadastroEndereco fluxo = new FluxoCadastroEndereco(driver, wait);
 
-            Endereco e = EnderecoTesteFactory.criar().getFirst();
+            CadastrarEnderecoDTO e = EnderecoTesteFactory.criar().getFirst();
 
             fluxo.adicionarEndereco(e);
 
-            e.setFraseCurta("Casa da mãe");
-            e.setObservacoes("Perto do prédio Q");
+            e = EnderecoTesteFactory.criar(
+                "Casa da Mãe",
+                "Perto do prédio Q"
+            ).getFirst();
 
             fluxo.alterarNovoEndereco(e);
 
@@ -94,12 +105,13 @@ public class CadastroClienteTest extends BaseTest {
         try {
             FluxoCadastroCartao fluxo = new FluxoCadastroCartao(driver, wait);
 
-            CartaoCredito c = new CartaoCredito();
-            c.setNumero("1111222233334444");
-            c.setNomeImpresso("JORGE DOS SANTOS MENEZES");
-            c.setCodigoSeguranca("111");
-            c.setBandeiraCartao(BandeiraCartao.MASTERCARD);
-            c.setIsAtivo(false);
+            CartaoCredito c = CartaoCredito.builder()
+                .numero("1111222233334444")
+                .nomeImpresso("JORGE DOS SANTOS MENEZES")
+                .codigoSeguranca("111")
+                .bandeiraCartao(BandeiraCartao.MASTERCARD)
+                .isAtivo(false)
+            .build();
 
             fluxo.adicionarCartao(c);
 

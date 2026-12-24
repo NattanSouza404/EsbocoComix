@@ -1,6 +1,6 @@
 package com.esboco_comix.webapp.casos_de_uso;
 
-import com.esboco_comix.cliente.dominio.entidades.Endereco;
+import com.esboco_comix.cliente.endereco.service.CadastrarEnderecoDTO;
 import com.esboco_comix.webapp.paginas.cliente.conta.ModaisConta;
 import com.esboco_comix.webapp.paginas.cliente.conta.PaginaConta;
 import com.esboco_comix.webapp.paginas.cliente.conta.SecoesConta;
@@ -15,7 +15,7 @@ public class FluxoCadastroEndereco {
         paginaConta = new PaginaConta(driver, wait);
     }
 
-    public void adicionarEndereco(Endereco e) throws InterruptedException {
+    public void adicionarEndereco(CadastrarEnderecoDTO e) throws InterruptedException {
         paginaConta.logar();
 
         paginaConta.trocarSecao(SecoesConta.ENDERECO);
@@ -29,7 +29,7 @@ public class FluxoCadastroEndereco {
         paginaConta.enviar(modal);
     }
 
-    public void alterarNovoEndereco(Endereco e) throws InterruptedException{
+    public void alterarNovoEndereco(CadastrarEnderecoDTO e) throws InterruptedException{
         paginaConta.logar();
 
         paginaConta.trocarSecao(SecoesConta.ENDERECO);

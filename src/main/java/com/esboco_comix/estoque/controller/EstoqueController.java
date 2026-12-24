@@ -2,7 +2,7 @@ package com.esboco_comix.estoque.controller;
 
 import com.esboco_comix.core.controller.AbstractController;
 import com.esboco_comix.core.routing.Router;
-import com.esboco_comix.estoque.dominio.EntradaEstoque;
+import com.esboco_comix.estoque.service.CriarEntradaEstoqueDTO;
 import com.esboco_comix.estoque.service.EstoqueService;
 
 import jakarta.servlet.http.HttpServletRequest;
@@ -53,7 +53,8 @@ public class EstoqueController extends AbstractController {
     }
 
     private Object adicionar(HttpServletRequest req) throws Exception {
-        EntradaEstoque entradaEstoque = jsonToObject(req, EntradaEstoque.class);
-        return estoqueService.inserir(entradaEstoque);
+        return estoqueService.inserir(
+            jsonToObject(req, CriarEntradaEstoqueDTO.class)
+        );
     }
 }

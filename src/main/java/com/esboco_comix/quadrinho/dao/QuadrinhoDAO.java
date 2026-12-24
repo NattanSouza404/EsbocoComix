@@ -31,7 +31,7 @@ public class QuadrinhoDAO {
             ResultSet rs = pst.executeQuery();
 
             if (!rs.next()) {
-                throw new IllegalStateException("Nenhum registro encontrado de quadrinho.");
+                return List.of();
             }
             rs.beforeFirst();
 
@@ -206,7 +206,7 @@ public class QuadrinhoDAO {
             ResultSet rs = pst.executeQuery();
 
             if (!rs.next()) {
-                throw new IllegalStateException("Nenhum registro encontrado de quadrinho.");
+                return List.of();
             }
             rs.beforeFirst();
 

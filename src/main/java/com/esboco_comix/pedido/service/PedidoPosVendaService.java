@@ -1,10 +1,12 @@
 package com.esboco_comix.pedido.service;
 
-import com.esboco_comix.cliente.dominio.entidades.Cliente;
+import com.esboco_comix.cliente.dominio.Cliente;
 import com.esboco_comix.cliente.service.ClienteService;
+import com.esboco_comix.core.dao.ConexaoFactory;
+import com.esboco_comix.cupom.dao.CupomDAO;
 import com.esboco_comix.cupom.dominio.Cupom;
-import com.esboco_comix.cupom.service.CupomService;
-import com.esboco_comix.estoque.service.EstoqueService;
+import com.esboco_comix.estoque.dao.EstoqueDAO;
+import com.esboco_comix.estoque.dominio.Estoque;
 import com.esboco_comix.pedido.dao.ItemPedidoDAO;
 import com.esboco_comix.pedido.dao.PedidoPosVendaDAO;
 import com.esboco_comix.pedido.dominio.ItemPedido;
@@ -13,17 +15,17 @@ import com.esboco_comix.pedido.dominio.PedidoPosVenda;
 import com.esboco_comix.pedido.dominio.enuns.StatusItemPedido;
 import com.esboco_comix.pedido.dominio.enuns.StatusPedido;
 import com.esboco_comix.pedido.dto.AtualizarPedidoPosVendaDTO;
-import com.esboco_comix.pedido.dto.ItemPedidoDTO;
 import com.esboco_comix.pedido.dto.PedidoPosVendaDTO;
 
+import java.sql.Connection;
 import java.util.List;
 
 public class PedidoPosVendaService {
 
     private final PedidoPosVendaDAO pedidoPosVendaDAO = new PedidoPosVendaDAO();
-    private final CupomService cupomService = new CupomService();
+    private final CupomDAO cupomDAO = new CupomDAO();
     private final ClienteService clienteService = new ClienteService();
-    private final EstoqueService estoqueService = new EstoqueService();
+    private final EstoqueDAO estoqueDAO = new EstoqueDAO();
     private final PedidoService pedidoService = new PedidoService();
 
     private final ItemPedidoDAO itemPedidoDAO = new ItemPedidoDAO();
@@ -69,7 +71,7 @@ public class PedidoPosVendaService {
         return pedidoPosVendaDAO.consultarTodos();
     }
 
-    public PedidoPosVendaDTO atualizarStatus(AtualizarPedidoPosVendaDTO atualizarPedido) {
+    public PedidoPosVendaDTO atualizarStatus(AtualizarPedidoPosVendaDTO atualizarPedido) throws Exception {
         PedidoPosVenda pedidoPosVenda = atualizarPedido.getPedidoPosVenda();
         
         Pedido pedidoNoBanco = pedidoService.consultarByID(atualizarPedido.getPedidoPosVenda().getIdPedido());
@@ -96,18 +98,23 @@ public class PedidoPosVendaService {
                 .quantidade(pedidoPosVenda.getQuantidade())
             .build();
 
-            cupomService.inserir(
+            cupomDAO.inserir(
                 Cupom.gerarCupomTroca(
                     cliente.getId(),
                     item.calcularValor()
                 )
             );
 
-            ItemPedidoDTO itemPedidoDTO = new ItemPedidoDTO();
-            itemPedidoDTO.setItemPedido(item);
+            if (atualizarPedido.isRetornarAoEstoque()) {
+                Connection conn = ConexaoFactory.getConexao();
 
-            if (atualizarPedido.isRetornarAoEstoque()){
-                estoqueService.retornarAoEstoque(itemPedidoDTO);
+                Estoque estoque = estoqueDAO.consultarParaAtualizacao(
+                    conn, item.getIdQuadrinho()
+                );
+
+                estoque.retornar(item);
+
+                estoqueDAO.atualizar(conn, estoque);
             }
         }
 
