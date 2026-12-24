@@ -1,9 +1,9 @@
 package com.esboco_comix.cliente.controller;
 
 import com.esboco_comix.cliente.dominio.entidades.CartaoCredito;
-import com.esboco_comix.cliente.dto.AtualizarCartaoCreditoDTO;
-import com.esboco_comix.cliente.dto.CadastrarCartaoCreditoDTO;
-import com.esboco_comix.cliente.service.CartaoCreditoService;
+import com.esboco_comix.cliente.service.cartaocredito.AtualizarCartaoCreditoDTO;
+import com.esboco_comix.cliente.service.cartaocredito.CadastrarCartaoCreditoDTO;
+import com.esboco_comix.cliente.service.cartaocredito.CartaoCreditoService;
 import com.esboco_comix.core.controller.AbstractController;
 import com.esboco_comix.core.routing.Router;
 

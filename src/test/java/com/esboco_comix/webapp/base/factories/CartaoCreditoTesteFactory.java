@@ -4,7 +4,7 @@ import java.util.Arrays;
 import java.util.List;
 
 import com.esboco_comix.cliente.dominio.enuns.BandeiraCartao;
-import com.esboco_comix.cliente.dto.CadastrarCartaoCreditoDTO;
+import com.esboco_comix.cliente.service.cartaocredito.CadastrarCartaoCreditoDTO;
 
 public class CartaoCreditoTesteFactory {
     public static CadastrarCartaoCreditoDTO criar(){

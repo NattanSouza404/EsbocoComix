@@ -1,8 +1,8 @@
 package com.esboco_comix.webapp.paginas.cliente.cadastrar;
 
-import com.esboco_comix.cliente.dto.CadastrarCartaoCreditoDTO;
-import com.esboco_comix.cliente.dto.CadastrarClienteDTO;
-import com.esboco_comix.cliente.dto.CadastrarEnderecoDTO;
+import com.esboco_comix.cliente.service.cartaocredito.CadastrarCartaoCreditoDTO;
+import com.esboco_comix.cliente.service.cliente.CadastrarClienteDTO;
+import com.esboco_comix.cliente.service.endereco.CadastrarEnderecoDTO;
 import com.esboco_comix.webapp.base.AbstractPagina;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;

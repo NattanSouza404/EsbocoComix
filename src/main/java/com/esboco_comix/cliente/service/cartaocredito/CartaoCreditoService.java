@@ -1,11 +1,9 @@
-package com.esboco_comix.cliente.service;
+package com.esboco_comix.cliente.service.cartaocredito;
 
 import java.util.List;
 
 import com.esboco_comix.cliente.dao.CartaoCreditoDAO;
 import com.esboco_comix.cliente.dominio.entidades.CartaoCredito;
-import com.esboco_comix.cliente.dto.AtualizarCartaoCreditoDTO;
-import com.esboco_comix.cliente.dto.CadastrarCartaoCreditoDTO;
 
 public class CartaoCreditoService {
     private CartaoCreditoDAO cartaoCreditoDAO = new CartaoCreditoDAO();

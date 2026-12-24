@@ -1,12 +1,9 @@
-package com.esboco_comix.cliente.service;
+package com.esboco_comix.cliente.service.endereco;
 
 import java.util.List;
 
 import com.esboco_comix.cliente.dao.EnderecoDAO;
 import com.esboco_comix.cliente.dominio.entidades.Endereco;
-import com.esboco_comix.cliente.dto.AtualizarEnderecoDTO;
-import com.esboco_comix.cliente.dto.CadastrarEnderecoDTO;
-import com.esboco_comix.cliente.mapper.EnderecoDTOMapper;
 
 public class EnderecoService {
 

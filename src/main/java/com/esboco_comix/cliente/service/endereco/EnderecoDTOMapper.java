@@ -1,11 +1,9 @@
-package com.esboco_comix.cliente.mapper;
+package com.esboco_comix.cliente.service.endereco;
 
 import com.esboco_comix.cliente.dominio.entidades.Endereco;
 import com.esboco_comix.cliente.dominio.enuns.TipoLogradouro;
 import com.esboco_comix.cliente.dominio.enuns.TipoResidencial;
 import com.esboco_comix.cliente.dominio.value_objects.Cep;
-import com.esboco_comix.cliente.dto.AtualizarEnderecoDTO;
-import com.esboco_comix.cliente.dto.CadastrarEnderecoDTO;
 
 public class EnderecoDTOMapper {
     public Endereco toEntidade(CadastrarEnderecoDTO dto) {

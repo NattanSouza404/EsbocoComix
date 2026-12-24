@@ -1,7 +1,7 @@
 package com.esboco_comix.pedido.service;
 
 import com.esboco_comix.cliente.dominio.entidades.Cliente;
-import com.esboco_comix.cliente.service.ClienteService;
+import com.esboco_comix.cliente.service.cliente.ClienteService;
 import com.esboco_comix.cupom.dao.CupomDAO;
 import com.esboco_comix.cupom.dominio.Cupom;
 import com.esboco_comix.estoque.dao.EstoqueDAO;

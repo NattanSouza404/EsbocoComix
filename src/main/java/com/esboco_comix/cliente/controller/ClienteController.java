@@ -1,10 +1,10 @@
 package com.esboco_comix.cliente.controller;
 
-import com.esboco_comix.cliente.dto.AlterarSenhaDTO;
-import com.esboco_comix.cliente.dto.AtualizarClienteDTO;
-import com.esboco_comix.cliente.dto.AtualizarStatusCadastroDTO;
-import com.esboco_comix.cliente.dto.CadastrarClienteDTO;
-import com.esboco_comix.cliente.service.ClienteService;
+import com.esboco_comix.cliente.service.cliente.AlterarSenhaDTO;
+import com.esboco_comix.cliente.service.cliente.AtualizarClienteDTO;
+import com.esboco_comix.cliente.service.cliente.AtualizarStatusCadastroDTO;
+import com.esboco_comix.cliente.service.cliente.CadastrarClienteDTO;
+import com.esboco_comix.cliente.service.cliente.ClienteService;
 import com.esboco_comix.core.controller.AbstractController;
 import com.esboco_comix.core.routing.Router;
 

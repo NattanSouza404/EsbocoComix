@@ -1,4 +1,4 @@
-package com.esboco_comix.cliente.dto;
+package com.esboco_comix.cliente.service.cliente;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

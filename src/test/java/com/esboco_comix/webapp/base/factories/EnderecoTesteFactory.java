@@ -6,7 +6,7 @@ import java.util.List;
 import com.esboco_comix.cliente.dominio.enuns.TipoLogradouro;
 import com.esboco_comix.cliente.dominio.enuns.TipoResidencial;
 import com.esboco_comix.cliente.dominio.value_objects.Cep;
-import com.esboco_comix.cliente.dto.CadastrarEnderecoDTO;
+import com.esboco_comix.cliente.service.endereco.CadastrarEnderecoDTO;
 
 public class EnderecoTesteFactory {
     public static List<CadastrarEnderecoDTO> criar(){

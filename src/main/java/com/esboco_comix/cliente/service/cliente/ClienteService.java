@@ -1,4 +1,4 @@
-package com.esboco_comix.cliente.service;
+package com.esboco_comix.cliente.service.cliente;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -17,14 +17,9 @@ import com.esboco_comix.cliente.dominio.value_objects.Cpf;
 import com.esboco_comix.cliente.dominio.value_objects.Email;
 import com.esboco_comix.cliente.dominio.value_objects.Senha;
 import com.esboco_comix.cliente.dominio.value_objects.Telefone;
-import com.esboco_comix.cliente.dto.AlterarSenhaDTO;
-import com.esboco_comix.cliente.dto.AtualizarClienteDTO;
-import com.esboco_comix.cliente.dto.AtualizarStatusCadastroDTO;
-import com.esboco_comix.cliente.dto.CadastrarCartaoCreditoDTO;
-import com.esboco_comix.cliente.dto.CadastrarClienteDTO;
-import com.esboco_comix.cliente.dto.CadastrarEnderecoDTO;
-import com.esboco_comix.cliente.mapper.ClienteDTOMapper;
-import com.esboco_comix.cliente.mapper.EnderecoDTOMapper;
+import com.esboco_comix.cliente.service.cartaocredito.CadastrarCartaoCreditoDTO;
+import com.esboco_comix.cliente.service.endereco.CadastrarEnderecoDTO;
+import com.esboco_comix.cliente.service.endereco.EnderecoDTOMapper;
 import com.esboco_comix.core.dao.TransactionExecutor;
 import com.esboco_comix.core.security.CriptografadorSenhaPBKDF2;
 

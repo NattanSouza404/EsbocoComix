@@ -1,4 +1,4 @@
-package com.esboco_comix.cliente.dto;
+package com.esboco_comix.cliente.service.cartaocredito;
 
 import com.esboco_comix.cliente.dominio.enuns.BandeiraCartao;
 

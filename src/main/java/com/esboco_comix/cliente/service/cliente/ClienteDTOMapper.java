@@ -1,4 +1,4 @@
-package com.esboco_comix.cliente.mapper;
+package com.esboco_comix.cliente.service.cliente;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -7,11 +7,8 @@ import com.esboco_comix.cliente.dominio.entidades.Cliente;
 import com.esboco_comix.cliente.dominio.enuns.Genero;
 import com.esboco_comix.cliente.dominio.value_objects.Cpf;
 import com.esboco_comix.cliente.dominio.value_objects.Email;
-import com.esboco_comix.cliente.dto.AtualizarClienteDTO;
-import com.esboco_comix.cliente.dto.CadastrarCartaoCreditoDTO;
-import com.esboco_comix.cliente.dto.CadastrarClienteDTO;
-import com.esboco_comix.cliente.dto.CadastrarEnderecoDTO;
-import com.esboco_comix.cliente.dto.FiltrarClienteDTO;
+import com.esboco_comix.cliente.service.cartaocredito.CadastrarCartaoCreditoDTO;
+import com.esboco_comix.cliente.service.endereco.CadastrarEnderecoDTO;
 
 import jakarta.servlet.http.HttpServletRequest;
 

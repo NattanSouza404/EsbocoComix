@@ -1,9 +1,9 @@
 package com.esboco_comix.cliente.controller;
 
 import com.esboco_comix.cliente.dominio.entidades.Endereco;
-import com.esboco_comix.cliente.dto.AtualizarEnderecoDTO;
-import com.esboco_comix.cliente.dto.CadastrarEnderecoDTO;
-import com.esboco_comix.cliente.service.EnderecoService;
+import com.esboco_comix.cliente.service.endereco.AtualizarEnderecoDTO;
+import com.esboco_comix.cliente.service.endereco.CadastrarEnderecoDTO;
+import com.esboco_comix.cliente.service.endereco.EnderecoService;
 import com.esboco_comix.core.controller.AbstractController;
 import com.esboco_comix.core.routing.Router;
 
