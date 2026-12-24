@@ -1,7 +1,7 @@
 package com.esboco_comix.webapp.base.factories;
 
-import com.esboco_comix.cliente.dominio.entidades.Cliente;
-import com.esboco_comix.cliente.service.cliente.CadastrarClienteDTO;
+import com.esboco_comix.cliente.dominio.Cliente;
+import com.esboco_comix.cliente.service.CadastrarClienteDTO;
 
 public class CadastrarClienteFactory {
 

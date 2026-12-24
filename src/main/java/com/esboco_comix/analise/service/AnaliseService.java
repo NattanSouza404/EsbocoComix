@@ -1,7 +1,6 @@
 package com.esboco_comix.analise.service;
 
 import com.esboco_comix.analise.dao.AnaliseDAO;
-import com.esboco_comix.analise.dto.AnaliseDTO;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;

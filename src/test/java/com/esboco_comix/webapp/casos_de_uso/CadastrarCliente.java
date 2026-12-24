@@ -1,8 +1,8 @@
 package com.esboco_comix.webapp.casos_de_uso;
 
-import com.esboco_comix.cliente.dominio.entidades.Cliente;
-import com.esboco_comix.cliente.service.cliente.AlterarSenhaDTO;
-import com.esboco_comix.cliente.service.cliente.CadastrarClienteDTO;
+import com.esboco_comix.cliente.dominio.Cliente;
+import com.esboco_comix.cliente.service.AlterarSenhaDTO;
+import com.esboco_comix.cliente.service.CadastrarClienteDTO;
 import com.esboco_comix.webapp.paginas.admin.clientes.PaginaClientes;
 import com.esboco_comix.webapp.paginas.cliente.cadastrar.PaginaCadastrar;
 import com.esboco_comix.webapp.paginas.cliente.conta.ModaisConta;

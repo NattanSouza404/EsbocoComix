@@ -3,10 +3,10 @@ package com.esboco_comix.webapp.base.factories;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.esboco_comix.cliente.dominio.enuns.TipoLogradouro;
-import com.esboco_comix.cliente.dominio.enuns.TipoResidencial;
-import com.esboco_comix.cliente.dominio.value_objects.Cep;
-import com.esboco_comix.cliente.service.endereco.CadastrarEnderecoDTO;
+import com.esboco_comix.cliente.endereco.dominio.Cep;
+import com.esboco_comix.cliente.endereco.dominio.TipoLogradouro;
+import com.esboco_comix.cliente.endereco.dominio.TipoResidencial;
+import com.esboco_comix.cliente.endereco.service.CadastrarEnderecoDTO;
 
 public class EnderecoTesteFactory {
     public static List<CadastrarEnderecoDTO> criar(){

@@ -2,12 +2,12 @@ package com.esboco_comix.webapp.base.factories;
 
 import java.time.LocalDate;
 
-import com.esboco_comix.cliente.dominio.entidades.Cliente;
-import com.esboco_comix.cliente.dominio.enuns.Genero;
-import com.esboco_comix.cliente.dominio.enuns.TipoTelefone;
-import com.esboco_comix.cliente.dominio.value_objects.Cpf;
-import com.esboco_comix.cliente.dominio.value_objects.Email;
-import com.esboco_comix.cliente.dominio.value_objects.Telefone;
+import com.esboco_comix.cliente.dominio.Cliente;
+import com.esboco_comix.cliente.dominio.Cpf;
+import com.esboco_comix.cliente.dominio.Email;
+import com.esboco_comix.cliente.dominio.Genero;
+import com.esboco_comix.cliente.dominio.Telefone;
+import com.esboco_comix.cliente.dominio.TipoTelefone;
 
 public class ClienteTesteFactory {
 

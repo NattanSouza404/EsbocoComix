@@ -4,8 +4,8 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 
-import com.esboco_comix.cliente.dominio.entidades.Endereco;
-import com.esboco_comix.cliente.dominio.value_objects.Cep;
+import com.esboco_comix.cliente.endereco.dominio.Cep;
+import com.esboco_comix.cliente.endereco.dominio.Endereco;
 import com.esboco_comix.core.dao.ResultSetMapper;
 import com.esboco_comix.pedido.dominio.Pedido;
 import com.esboco_comix.pedido.dominio.enuns.StatusPedido;

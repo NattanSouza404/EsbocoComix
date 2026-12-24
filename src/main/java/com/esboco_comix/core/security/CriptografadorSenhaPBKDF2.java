@@ -9,7 +9,7 @@ import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.PBEKeySpec;
 
 import com.esboco_comix.cliente.dominio.CriptografadorSenha;
-import com.esboco_comix.cliente.dominio.value_objects.Senha;
+import com.esboco_comix.cliente.dominio.Senha;
 
 public class CriptografadorSenhaPBKDF2 implements CriptografadorSenha {
     private static final int ITERACOES = 10000;

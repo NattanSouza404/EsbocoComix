@@ -5,9 +5,9 @@ import java.util.Map;
 
 import com.esboco_comix.analise.controller.AnaliseController;
 import com.esboco_comix.carrinho.controller.CarrinhoController;
-import com.esboco_comix.cliente.controller.CartaoCreditoController;
-import com.esboco_comix.cliente.controller.ClienteController;
-import com.esboco_comix.cliente.controller.EnderecoController;
+import com.esboco_comix.cliente.ClienteController;
+import com.esboco_comix.cliente.cartao.CartaoCreditoController;
+import com.esboco_comix.cliente.endereco.EnderecoController;
 import com.esboco_comix.core.controller.impl.*;
 import com.esboco_comix.core.integracao.controller.ChatbotProxyController;
 import com.esboco_comix.cupom.controller.CupomController;

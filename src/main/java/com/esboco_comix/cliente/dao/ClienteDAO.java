@@ -8,8 +8,8 @@ import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.esboco_comix.cliente.dominio.entidades.Cliente;
-import com.esboco_comix.cliente.service.cliente.FiltrarClienteDTO;
+import com.esboco_comix.cliente.dominio.Cliente;
+import com.esboco_comix.cliente.service.FiltrarClienteDTO;
 import com.esboco_comix.core.dao.ConexaoFactory;
 
 public class ClienteDAO {

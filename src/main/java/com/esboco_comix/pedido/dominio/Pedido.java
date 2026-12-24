@@ -7,8 +7,8 @@ import java.util.List;
 import java.util.Set;
 
 import com.esboco_comix.carrinho.dominio.Carrinho;
-import com.esboco_comix.cliente.dominio.entidades.CartaoCredito;
-import com.esboco_comix.cliente.dominio.entidades.Endereco;
+import com.esboco_comix.cliente.cartao.dominio.CartaoCredito;
+import com.esboco_comix.cliente.endereco.dominio.Endereco;
 import com.esboco_comix.cupom.dominio.Cupom;
 import com.esboco_comix.pedido.dominio.enuns.StatusPedido;
 

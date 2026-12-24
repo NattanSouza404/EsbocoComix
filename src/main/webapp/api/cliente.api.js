@@ -88,12 +88,11 @@ export async function atualizarSenha(cliente){
 }
 
 export async function atualizarStatusCadastro(id, isAtivo){
-    let url = `${PATH}/atualizar-status-cadastro`;
+    let url = `${PATH}/status-cadastro?id=${id}&isAtivo=${isAtivo}`;
 
     const option = {
         method: 'PUT',
         headers:{'Content-Type': 'application/json'},
-        body: JSON.stringify({id, isAtivo})
     }
 
     const resposta = await fetch(url, option);

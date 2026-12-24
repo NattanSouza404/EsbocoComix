@@ -4,8 +4,8 @@ import java.util.List;
 
 import com.esboco_comix.carrinho.dominio.Carrinho;
 import com.esboco_comix.carrinho.dominio.CarrinhoRepository;
-import com.esboco_comix.cliente.dao.CartaoCreditoDAO;
-import com.esboco_comix.cliente.dominio.entidades.CartaoCredito;
+import com.esboco_comix.cliente.cartao.dao.CartaoCreditoDAO;
+import com.esboco_comix.cliente.cartao.dominio.CartaoCredito;
 import com.esboco_comix.core.dao.TransactionExecutor;
 import com.esboco_comix.cupom.dao.CupomDAO;
 import com.esboco_comix.estoque.dao.EstoqueDAO;

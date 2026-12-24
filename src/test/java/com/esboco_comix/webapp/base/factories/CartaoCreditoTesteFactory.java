@@ -3,8 +3,8 @@ package com.esboco_comix.webapp.base.factories;
 import java.util.Arrays;
 import java.util.List;
 
-import com.esboco_comix.cliente.dominio.enuns.BandeiraCartao;
-import com.esboco_comix.cliente.service.cartaocredito.CadastrarCartaoCreditoDTO;
+import com.esboco_comix.cliente.cartao.service.CadastrarCartaoCreditoDTO;
+import com.esboco_comix.cliente.cartao.dominio.BandeiraCartao;
 
 public class CartaoCreditoTesteFactory {
     public static CadastrarCartaoCreditoDTO criar(){

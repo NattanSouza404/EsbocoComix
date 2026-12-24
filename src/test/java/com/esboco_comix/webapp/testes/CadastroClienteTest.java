@@ -1,15 +1,15 @@
 package com.esboco_comix.webapp.testes;
 
-import com.esboco_comix.cliente.dominio.entidades.CartaoCredito;
-import com.esboco_comix.cliente.dominio.entidades.Cliente;
-import com.esboco_comix.cliente.dominio.enuns.BandeiraCartao;
-import com.esboco_comix.cliente.dominio.enuns.Genero;
-import com.esboco_comix.cliente.dominio.value_objects.Cpf;
-import com.esboco_comix.cliente.dominio.value_objects.Email;
-import com.esboco_comix.cliente.service.cliente.AlterarSenhaDTO;
-import com.esboco_comix.cliente.service.cliente.CadastrarClienteDTO;
-import com.esboco_comix.cliente.service.cliente.FiltrarClienteDTO;
-import com.esboco_comix.cliente.service.endereco.CadastrarEnderecoDTO;
+import com.esboco_comix.cliente.dominio.Cliente;
+import com.esboco_comix.cliente.dominio.Cpf;
+import com.esboco_comix.cliente.dominio.Email;
+import com.esboco_comix.cliente.dominio.Genero;
+import com.esboco_comix.cliente.cartao.dominio.CartaoCredito;
+import com.esboco_comix.cliente.cartao.dominio.BandeiraCartao;
+import com.esboco_comix.cliente.endereco.service.CadastrarEnderecoDTO;
+import com.esboco_comix.cliente.service.AlterarSenhaDTO;
+import com.esboco_comix.cliente.service.CadastrarClienteDTO;
+import com.esboco_comix.cliente.service.FiltrarClienteDTO;
 import com.esboco_comix.webapp.base.BaseTest;
 import com.esboco_comix.webapp.base.factories.CadastrarClienteFactory;
 import com.esboco_comix.webapp.base.factories.EnderecoTesteFactory;
