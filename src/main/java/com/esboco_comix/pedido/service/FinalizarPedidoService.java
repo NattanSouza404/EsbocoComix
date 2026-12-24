@@ -75,9 +75,9 @@ public class FinalizarPedidoService {
                 );
 
                 Estoque estoque = estoqueDAO.consultarByIDQuadrinho(item.getIdQuadrinho(), conn);
-                estoque.validarRetirada(item);
+                estoque.retirar(item);
 
-                estoqueDAO.retirarDoEstoque(item, conn);
+                estoqueDAO.atualizar(conn, estoque);
             }
 
             for (CartaoCreditoPedido cartao : pedido.getCartoesCreditoPedido()) {

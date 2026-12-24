@@ -2,9 +2,11 @@ package com.esboco_comix.pedido.service;
 
 import com.esboco_comix.cliente.dominio.Cliente;
 import com.esboco_comix.cliente.service.ClienteService;
+import com.esboco_comix.core.dao.ConexaoFactory;
 import com.esboco_comix.cupom.dao.CupomDAO;
 import com.esboco_comix.cupom.dominio.Cupom;
 import com.esboco_comix.estoque.dao.EstoqueDAO;
+import com.esboco_comix.estoque.dominio.Estoque;
 import com.esboco_comix.pedido.dao.ItemPedidoDAO;
 import com.esboco_comix.pedido.dao.PedidoPosVendaDAO;
 import com.esboco_comix.pedido.dominio.ItemPedido;
@@ -15,6 +17,7 @@ import com.esboco_comix.pedido.dominio.enuns.StatusPedido;
 import com.esboco_comix.pedido.dto.AtualizarPedidoPosVendaDTO;
 import com.esboco_comix.pedido.dto.PedidoPosVendaDTO;
 
+import java.sql.Connection;
 import java.util.List;
 
 public class PedidoPosVendaService {
@@ -68,7 +71,7 @@ public class PedidoPosVendaService {
         return pedidoPosVendaDAO.consultarTodos();
     }
 
-    public PedidoPosVendaDTO atualizarStatus(AtualizarPedidoPosVendaDTO atualizarPedido) {
+    public PedidoPosVendaDTO atualizarStatus(AtualizarPedidoPosVendaDTO atualizarPedido) throws Exception {
         PedidoPosVenda pedidoPosVenda = atualizarPedido.getPedidoPosVenda();
         
         Pedido pedidoNoBanco = pedidoService.consultarByID(atualizarPedido.getPedidoPosVenda().getIdPedido());
@@ -102,8 +105,16 @@ public class PedidoPosVendaService {
                 )
             );
 
-            if (atualizarPedido.isRetornarAoEstoque()){
-                estoqueDAO.retornarAoEstoque(item);
+            if (atualizarPedido.isRetornarAoEstoque()) {
+                Connection conn = ConexaoFactory.getConexao();
+
+                Estoque estoque = estoqueDAO.consultarParaAtualizacao(
+                    conn, item.getIdQuadrinho()
+                );
+
+                estoque.retornar(item);
+
+                estoqueDAO.atualizar(conn, estoque);
             }
         }
 

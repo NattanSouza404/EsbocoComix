@@ -18,14 +18,6 @@ public class Estoque {
         this.quantidadeTotal = quantidadeTotal;
     }
 
-    public void validarRetirada(ItemPedido item){
-        if (quantidadeTotal < item.getQuantidade()) {
-            throw new IllegalArgumentException(
-                "Quantidade do item excede a quantidade disponível em estoque!"
-            );
-        }
-    }
-
     public void registrarEntrada(EntradaEstoque entrada) {
         if (entrada.getIdQuadrinho() != idQuadrinho) {
             throw new IllegalArgumentException(
@@ -34,5 +26,22 @@ public class Estoque {
         }
 
         quantidadeTotal = Math.addExact(quantidadeTotal, entrada.getQuantidade());
+    }
+
+    public void retirar(ItemPedido item) {
+        if (quantidadeTotal < item.getQuantidade()) {
+            throw new IllegalArgumentException(
+                "Quantidade insuficiente em estoque!"
+            );
+        }
+
+        quantidadeTotal -= item.getQuantidade();
+    }
+
+    public void retornar(ItemPedido item) {
+        quantidadeTotal = Math.addExact(
+            quantidadeTotal,
+            item.getQuantidade()
+        );
     }
 }

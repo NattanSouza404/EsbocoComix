@@ -11,7 +11,6 @@ import com.esboco_comix.core.dao.ConexaoFactory;
 import com.esboco_comix.estoque.dominio.EntradaEstoque;
 import com.esboco_comix.estoque.dominio.Estoque;
 import com.esboco_comix.estoque.service.EntradaEstoqueDTO;
-import com.esboco_comix.pedido.dominio.ItemPedido;
 
 public class EstoqueDAO {
 
@@ -59,11 +58,15 @@ public class EstoqueDAO {
 
     public void atualizar(Connection conn, Estoque estoque)
             throws SQLException {
-        try (PreparedStatement stmt = conn.prepareStatement("""
-            UPDATE estoque
-            SET est_quantidade_total = ?
-            WHERE est_qua_id = ?
-        """)) {
+        try (
+            PreparedStatement stmt = conn.prepareStatement(
+                """
+                UPDATE estoque
+                SET est_quantidade_total = ?
+                WHERE est_qua_id = ?
+                """
+            )
+        ) {
             stmt.setInt(1, estoque.getQuantidadeTotal());
             stmt.setInt(2, estoque.getIdQuadrinho());
 
@@ -150,54 +153,6 @@ public class EstoqueDAO {
             }
 
             return estoqueMapper.mapearEntidade(rs);
-        } catch (Exception e){
-            throw new IllegalStateException(e);
-        }
-    }
-
-    public Estoque retornarAoEstoque(ItemPedido itemPedido) {
-        try (
-            Connection conn = ConexaoFactory.getConexao();
-
-            PreparedStatement pst = conn.prepareStatement(
-                """
-                UPDATE estoque
-                    SET est_quantidade_total = est_quantidade_total + ?
-                WHERE est_qua_id = ?;
-                """
-            );
-        ) {
-            pst.setInt(1, itemPedido.getQuantidade());
-            pst.setInt(2, itemPedido.getIdQuadrinho());
-
-            if (pst.executeUpdate() == 0) {
-                throw new IllegalStateException("Atualização não foi sucedida!");
-            }
-
-            return consultarByIDQuadrinho(itemPedido.getIdQuadrinho(), conn);
-        } catch (Exception e) {
-            throw new IllegalStateException(e);
-        }
-    }
-
-    public Estoque retirarDoEstoque(ItemPedido item, Connection conn) {
-        try (
-            PreparedStatement pst = conn.prepareStatement(
-                """
-                UPDATE estoque
-                    SET est_quantidade_total = est_quantidade_total - ?
-                WHERE est_qua_id = ?;
-                """
-            );
-        ) {
-            pst.setInt(1, item.getQuantidade());
-            pst.setInt(2, item.getIdQuadrinho());
-
-            if (pst.executeUpdate() == 0) {
-                throw new IllegalStateException("Atualização não foi sucedida!");
-            }
-
-            return consultarByIDQuadrinho(item.getIdQuadrinho(), conn);
         } catch (Exception e){
             throw new IllegalStateException(e);
         }
