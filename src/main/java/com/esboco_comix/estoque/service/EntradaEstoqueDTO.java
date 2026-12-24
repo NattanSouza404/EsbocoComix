@@ -1,4 +1,4 @@
-package com.esboco_comix.estoque.dto;
+package com.esboco_comix.estoque.service;
 
 import com.esboco_comix.estoque.dominio.EntradaEstoque;
 import com.fasterxml.jackson.annotation.JsonUnwrapped;

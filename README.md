@@ -40,8 +40,7 @@ Para criar o banco, é necessário utilizar os scripts SQL disponíveis no diret
 1. criacao_banco.sql
 2. triggers_sequences.sql
 3. views.sql
-4. procedures.sql
-5. inserts.sql
+4. inserts.sql
 
 ### Docker
 

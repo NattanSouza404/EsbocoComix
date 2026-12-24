@@ -24,5 +24,15 @@ public class Estoque {
                 "Quantidade do item excede a quantidade disponível em estoque!"
             );
         }
-    }  
+    }
+
+    public void registrarEntrada(EntradaEstoque entrada) {
+        if (entrada.getIdQuadrinho() != idQuadrinho) {
+            throw new IllegalArgumentException(
+                "A entrada deve pertencer ao mesmo quadrinho do estoque!"
+            );
+        }
+
+        quantidadeTotal = Math.addExact(quantidadeTotal, entrada.getQuantidade());
+    }
 }

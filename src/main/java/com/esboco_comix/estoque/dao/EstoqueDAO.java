@@ -1,17 +1,16 @@
 package com.esboco_comix.estoque.dao;
 
-import java.sql.CallableStatement;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.sql.Types;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
 import com.esboco_comix.core.dao.ConexaoFactory;
 import com.esboco_comix.estoque.dominio.EntradaEstoque;
 import com.esboco_comix.estoque.dominio.Estoque;
-import com.esboco_comix.estoque.dto.EntradaEstoqueDTO;
+import com.esboco_comix.estoque.service.EntradaEstoqueDTO;
 import com.esboco_comix.pedido.dominio.ItemPedido;
 
 public class EstoqueDAO {
@@ -19,34 +18,94 @@ public class EstoqueDAO {
     private final EstoqueMapper estoqueMapper = new EstoqueMapper();
     private final EntradaEstoqueMapper entradaEstoqueMapper = new EntradaEstoqueMapper();
 
-    public EntradaEstoque inserir(EntradaEstoque entradaEstoque) {
+    public void criarSeNaoExistir(Connection conn, int idQuadrinho) throws SQLException {
         try (
-            Connection conn = ConexaoFactory.getConexao();
-            CallableStatement cs = conn.prepareCall(
-                "CALL inserir_entrada_estoque(?, ?, ?, ?, ?, ?)"
-            );
-        ){
-            cs.setInt(1, entradaEstoque.getIdQuadrinho());
-            cs.setInt(2, entradaEstoque.getQuantidade());
-            cs.setDouble(3, entradaEstoque.getValorCusto());
-            cs.setString(4, entradaEstoque.getFornecedor());
-            cs.setObject(5, entradaEstoque.getDataEntrada());
-            cs.setNull(6, Types.NUMERIC);
-
-            int id = 0;
-            if (cs.execute()) {
-                try (ResultSet rs = cs.getResultSet()) {
-                    if (rs.next()) {
-                        id = rs.getInt(1);
-                    }
-                }
-            }
-
-            return consultarByID(id);
-        } catch (Exception e){
-            throw new IllegalStateException(e);
+            PreparedStatement stmt = conn.prepareStatement(
+                """
+                INSERT INTO estoque (est_qua_id, est_quantidade_total)
+                VALUES (?, 0)
+                ON CONFLICT (est_qua_id) DO NOTHING
+                """
+            )
+        ) {
+            stmt.setInt(1, idQuadrinho);
+            stmt.executeUpdate();
         }
+    }
 
+    public Estoque consultarParaAtualizacao(
+        Connection conn,
+        int idQuadrinho
+    ) throws SQLException {
+        try (PreparedStatement stmt = conn.prepareStatement("""
+            SELECT
+                est_qua_id AS id_quadrinho,
+                est_quantidade_total AS quantidade_total
+            FROM estoque
+            WHERE est_qua_id = ?
+            FOR UPDATE
+        """)) {
+            stmt.setInt(1, idQuadrinho);
+
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (!rs.next()) {
+                    throw new IllegalStateException("Estoque não encontrado!");
+                }
+
+                return estoqueMapper.mapearEntidade(rs);
+            }
+        }
+    }
+
+    public void atualizar(Connection conn, Estoque estoque)
+            throws SQLException {
+        try (PreparedStatement stmt = conn.prepareStatement("""
+            UPDATE estoque
+            SET est_quantidade_total = ?
+            WHERE est_qua_id = ?
+        """)) {
+            stmt.setInt(1, estoque.getQuantidadeTotal());
+            stmt.setInt(2, estoque.getIdQuadrinho());
+
+            if (stmt.executeUpdate() != 1) {
+                throw new IllegalStateException(
+                    "Atualização do estoque não foi sucedida!"
+                );
+            }
+        }
+    }
+
+    public EntradaEstoque inserir(Connection conn, EntradaEstoque entrada) throws SQLException {
+        try (
+            PreparedStatement stmt = conn.prepareStatement(
+                """
+                INSERT INTO entrada_estoque (
+                    ees_qua_id,
+                    ees_quantidade,
+                    ees_valor_custo,
+                    ees_dt_entrada,
+                    ees_fornecedor
+                ) VALUES (?, ?, ?, ?, ?)
+                RETURNING *
+                """
+            )
+        ) {
+            stmt.setInt(1, entrada.getIdQuadrinho());
+            stmt.setInt(2, entrada.getQuantidade());
+            stmt.setDouble(3, entrada.getValorCusto());
+            stmt.setObject(4, entrada.getDataEntrada());
+            stmt.setString(5, entrada.getFornecedor());
+
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (!rs.next()) {
+                    throw new IllegalStateException(
+                        "Entrada de estoque não foi criada!"
+                    );
+                }
+
+                return entradaEstoqueMapper.mapearEntidade(rs);
+            }
+        }
     }
 
     public EntradaEstoque consultarByID(int id) {
