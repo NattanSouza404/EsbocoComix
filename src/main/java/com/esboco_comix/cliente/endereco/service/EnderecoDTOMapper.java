@@ -1,6 +1,5 @@
 package com.esboco_comix.cliente.endereco.service;
 
-import com.esboco_comix.cliente.endereco.dominio.Cep;
 import com.esboco_comix.cliente.endereco.dominio.Endereco;
 import com.esboco_comix.cliente.endereco.dominio.TipoLogradouro;
 import com.esboco_comix.cliente.endereco.dominio.TipoResidencial;
@@ -18,7 +17,7 @@ public class EnderecoDTOMapper {
             )
             .numero(dto.numero())
             .bairro(dto.bairro())
-            .cep(new Cep(dto.cep().toString()))
+            .cep(dto.cep())
             .cidade(dto.cidade())
             .estado(dto.estado())
             .pais(dto.pais())
@@ -26,11 +25,13 @@ public class EnderecoDTOMapper {
             .isEntrega(dto.isEntrega())
             .isCobranca(dto.isCobranca())
             .observacoes(dto.observacoes())
+            .idCliente(dto.idCliente())
         .build();
     }
 
     public Endereco toEntidade(AtualizarEnderecoDTO dto) {
         return Endereco.builder()
+            .id(dto.id())
             .fraseCurta(dto.fraseCurta())
             .logradouro(dto.logradouro())
             .tipoLogradouro(
@@ -41,7 +42,7 @@ public class EnderecoDTOMapper {
             )
             .numero(dto.numero())
             .bairro(dto.bairro())
-            .cep(new Cep(dto.cep().toString()))
+            .cep(dto.cep())
             .cidade(dto.cidade())
             .estado(dto.estado())
             .pais(dto.pais())
@@ -49,6 +50,7 @@ public class EnderecoDTOMapper {
             .isEntrega(dto.isEntrega())
             .isCobranca(dto.isCobranca())
             .observacoes(dto.observacoes())
+            .idCliente(dto.idCliente())
         .build();
     }
 }

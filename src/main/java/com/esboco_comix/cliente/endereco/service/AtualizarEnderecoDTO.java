@@ -6,6 +6,7 @@ import com.esboco_comix.cliente.endereco.dominio.TipoResidencial;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 public record AtualizarEnderecoDTO (
+    int id,
     String fraseCurta,
     String logradouro,
     TipoLogradouro tipoLogradouro,
@@ -26,5 +27,7 @@ public record AtualizarEnderecoDTO (
     @JsonProperty("isCobranca")
     Boolean isCobranca,
 
-    String observacoes
+    String observacoes,
+
+    int idCliente
 ){}

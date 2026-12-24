@@ -29,5 +29,7 @@ public record CadastrarEnderecoDTO (
     @JsonProperty("isCobranca")
     Boolean isCobranca,
 
-    String observacoes
+    String observacoes,
+    
+    int idCliente
 ){}
